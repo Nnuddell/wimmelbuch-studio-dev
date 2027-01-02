@@ -1,0 +1,43 @@
+{
+  "id": "/wimmelbuch-studio-dev/",
+  "name": "Herr Niemand – DEV Vorschau",
+  "short_name": "Niemand DEV",
+  "description": "Interaktive Wimmelbücher – auch offline im Vollbild spielbar.",
+  "lang": "de",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "start_url": "./",
+  "scope": "./",
+  "theme_color": "#b45309",
+  "background_color": "#201812",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

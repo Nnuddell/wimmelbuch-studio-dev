@@ -1,0 +1,1157 @@
+{
+  "id": "herr-niemand",
+  "meta": {
+    "season": 1,
+    "seasonTitle": "Staffel I · Die Bademantel-Akten",
+    "order": 2,
+    "title": "Herr Niemand – Bademantel im Ausnahmezustand",
+    "subtitle": "7 satirische Wimmelwelten zwischen Flohmarkt & Drachen-TÜV",
+    "author": "Wimmelbuch Studio · Akte 01",
+    "dedication": "Für alle, die im größten Großstadt-Chaos einfach im Bademantel rumstehen.",
+    "language": "de"
+  },
+  "theme": {
+    "primaryColor": "#881337",
+    "accentColor": "#D97706",
+    "paperColor": "#FAF8F3"
+  },
+  "cover": {
+    "image": "assets/cover.webp",
+    "badgeText": "AKTE 01 · 7 WELTEN",
+    "spineTitle": "Im Ausnahmezustand",
+    "spineTag": "AKTE 01"
+  },
+  "intro": {
+    "heading": "Akte: Herr Niemand",
+    "rulesTitle": "Einsatzbefehl:",
+    "rules": "In jeder Szene stehen <b>genau einmal</b> der Typ im Bademantel, seine unbeeindruckte Taube und eine verdächtige Thermoskanne – plus vier bis sieben absurde Details."
+  },
+  "backCover": {
+    "heading": "Keine Panik, nur Chaos.",
+    "blurb": "Begleite <strong>Herrn Niemand</strong> – bewaffnet mit Bademantel, kaltem Kaffee, einem seltsam leuchtenden Alukoffer und völlig ohne Motivation – durch satirische Wimmelwelten voller Doppelgänger, Bürokratie und schräger Popkultur.",
+    "tip": "<strong>Tipp:</strong> Im zugehörigen <em>Wimmelbuch Studio</em> kannst du zwischen dieser Erwachsenen-Ausgabe und weiteren Büchern umschalten, eigene Charaktere einsetzen und alles neu als A4-PDF drucken.",
+    "worlds": [
+      {
+        "icon": "🏙️",
+        "title": "Alltag & Stadt",
+        "subtitle": "Flohmarkt & Bahnhof +145 Min."
+      },
+      {
+        "icon": "🌍",
+        "title": "Weltreise",
+        "subtitle": "Handtuchkrieg & Festival"
+      },
+      {
+        "icon": "⏳",
+        "title": "Zeitreise",
+        "subtitle": "Sponsoren-Turnier & Steueroase"
+      },
+      {
+        "icon": "🛸",
+        "title": "Fantasy & Sci-Fi",
+        "subtitle": "Drachen-TÜV & Schwarzmarkt"
+      }
+    ],
+    "footerRight": "Schwierigkeit: ★☆☆☆☆ bis ★★★★★ Meister-Chaos · A4 Querformat"
+  },
+  "characters": [
+    {
+      "id": "niemand",
+      "role": "protagonist",
+      "name": "Herr Niemand",
+      "shortLabel": "Zielperson",
+      "description": "Burgunderroter Frottee-Bademantel, schwarzer Rollkragen, Retro-Sonnenbrille, weiße Socken in Badelatschen & leuchtender Alukoffer.",
+      "avatar": "assets/characters/niemand-avatar.webp",
+      "referenceSheet": "assets/characters/niemand-sheet.png",
+      "markerColor": "#9F1239"
+    },
+    {
+      "id": "taube",
+      "role": "companion",
+      "name": "Taube 47",
+      "shortLabel": "Komplizin",
+      "description": "Leicht pummelige, komplett unbeeindruckte Stadttaube mit winziger schwarzer Sonnenbrille.",
+      "avatar": "assets/characters/taube-avatar.webp",
+      "markerColor": "#475569"
+    },
+    {
+      "id": "thermos",
+      "role": "recurring_item",
+      "name": "Geheime Thermoskanne",
+      "shortLabel": "Beweisstück",
+      "description": "Knallgelbe Retro-Metallkanne mit kleinem Warn-Aufkleber. Inhalt: vermutlich kalter Filterkaffee.",
+      "avatar": "assets/characters/thermos-avatar.webp",
+      "markerColor": "#CA8A04"
+    }
+  ],
+  "pdf": {
+    "format": "A4",
+    "landscape": true,
+    "marginMm": 8,
+    "includeSolutions": true,
+    "solutionZoomFactor": 4
+  },
+  "scenes": [
+    {
+      "id": "01-flohmarkt",
+      "order": 1,
+      "title": "Sonntag auf dem Großstadt-Flohmarkt",
+      "world": "Alltag & Stadt",
+      "style": "Satirischer Ligne-Claire-Comic",
+      "difficulty": 1.5,
+      "difficultyLabel": "Lockerer Einstieg",
+      "story": "Hafermilch-Schlange, Gartenzwerg-Armee und zwei Erwachsene im erbitterten Kampf um eine hässliche Stehlampe. Und mitten drin: ein Mann, der offenbar nur kurz raus wollte.",
+      "image": "assets/scenes/01-flohmarkt/scene.png",
+      "baseImage": "assets/scenes/01-flohmarkt/base.png",
+      "thumb": "assets/scenes/01-flohmarkt/thumb.webp",
+      "tiles": {
+        "width": 1344,
+        "height": 756,
+        "cols": 4,
+        "rows": 2,
+        "tileWidth": 336,
+        "tileHeight": 378,
+        "items": [
+          "assets/scenes/01-flohmarkt/tiles/t-0-0.webp",
+          "assets/scenes/01-flohmarkt/tiles/t-0-1.webp",
+          "assets/scenes/01-flohmarkt/tiles/t-0-2.webp",
+          "assets/scenes/01-flohmarkt/tiles/t-0-3.webp",
+          "assets/scenes/01-flohmarkt/tiles/t-1-0.webp",
+          "assets/scenes/01-flohmarkt/tiles/t-1-1.webp",
+          "assets/scenes/01-flohmarkt/tiles/t-1-2.webp",
+          "assets/scenes/01-flohmarkt/tiles/t-1-3.webp"
+        ]
+      },
+      "targets": [
+        {
+          "id": "niemand",
+          "characterId": "niemand",
+          "label": "Herr Niemand",
+          "hint": "Schau einmal ganz in der Nähe des großen Stehlampen-Zweikampfs in der Mitte.",
+          "x": 0.471,
+          "y": 0.648,
+          "radius": 0.055,
+          "rx": 0.03,
+          "ry": 0.085
+        },
+        {
+          "id": "taube",
+          "characterId": "taube",
+          "label": "Taube 47",
+          "hint": "Sie überwacht kühl den Fahrradständer direkt am steinernen Kanalpfeiler.",
+          "x": 0.707,
+          "y": 0.515,
+          "radius": 0.028
+        },
+        {
+          "id": "thermos",
+          "characterId": "thermos",
+          "label": "Geheime Thermoskanne",
+          "hint": "Oben rechts im Möbel-Wohnzimmer auf dem Tisch zwischen rotem und braunem Sofa.",
+          "x": 0.741,
+          "y": 0.318,
+          "radius": 0.022,
+          "rx": 0.011,
+          "ry": 0.026
+        },
+        {
+          "id": "kronleuchter",
+          "label": "Kronleuchter-Schlepper",
+          "hint": "Auf der linken Seite schleppt jemand sehr optimistisches ein riesiges goldenes Ungetüm.",
+          "markerColor": "#B45309",
+          "x": 0.146,
+          "y": 0.458,
+          "radius": 0.052,
+          "rx": 0.056,
+          "ry": 0.06
+        },
+        {
+          "id": "hochrad",
+          "label": "Hochrad-Typ",
+          "hint": "Unten rechts am Kanal fährt jemand im Anzug auffällig unauffällig auf viel zu großen Rädern.",
+          "markerColor": "#0F766E",
+          "x": 0.774,
+          "y": 0.842,
+          "radius": 0.062,
+          "rx": 0.056,
+          "ry": 0.118
+        },
+        {
+          "id": "flamingo",
+          "label": "Pinker Flamingo",
+          "hint": "Rechts neben der freistehenden Badewanne wartet ein sehr pinkes Deko-Vieh.",
+          "markerColor": "#DB2777",
+          "x": 0.855,
+          "y": 0.338,
+          "radius": 0.044,
+          "rx": 0.038,
+          "ry": 0.052
+        },
+        {
+          "id": "buggy-hund",
+          "label": "Hund im Luxus-Buggy",
+          "hint": "Unten links schiebt ein Typ mit Sonnenbrille etwas Flauschiges durch die Menge.",
+          "markerColor": "#7C3AED",
+          "x": 0.373,
+          "y": 0.884,
+          "radius": 0.044,
+          "rx": 0.044,
+          "ry": 0.048
+        }
+      ],
+      "storyIntro": {
+        "lines": [
+          {
+            "speakerId": "flohmarkt",
+            "speakerName": "Lampen-Schnäppchenjäger",
+            "role": "Revierkämpfer",
+            "avatar": "assets/scenes/01-flohmarkt/speaker-flohmarkt.webp",
+            "audio": "assets/scenes/01-flohmarkt/intro-01.mp3",
+            "voice": "de-de-podcaster-3",
+            "fx": "none",
+            "text": "Finger weg von der Vintage-Stehlampe, die hab ich zuerst gesehen – vor der Hafermilch-Schlange!",
+            "style": "indignant, territorial young hipster arguing passionately over a flea market find, fast and snappy",
+            "ttsText": "Finger weg von der Vintage-Stehlampe, die hab ich zuerst gesehen – <short pause> vor der Hafermilch-Schlange!",
+            "audioHash": "61b225030c2e"
+          },
+          {
+            "speakerId": "niemand",
+            "speakerName": "Herr Niemand",
+            "role": "Zielperson",
+            "voice": "de-de-storyteller-8",
+            "fx": "none",
+            "avatar": "assets/characters/niemand-avatar.webp",
+            "audio": "assets/scenes/01-flohmarkt/intro-02.mp3",
+            "text": "Entspann dich. Ich wollte eigentlich nur Brötchen holen.",
+            "style": "dry, unhurried, calmly amused deadpan German baritone",
+            "ttsText": "Entspann dich. <sigh> Ich wollte eigentlich nur Brötchen holen.",
+            "audioHash": "1e23d6c42364"
+          }
+        ]
+      },
+      "contentHash": "90a3e0b1a3fb"
+    },
+    {
+      "id": "02-bahnhof-delay",
+      "order": 2,
+      "title": "Hauptbahnhof: +145 Minuten Verspätung",
+      "world": "Alltag & Stadt",
+      "style": "Klassischer Erwachsenen-Tusche-Stil",
+      "difficulty": 2,
+      "difficultyLabel": "Schon voller",
+      "story": "Wegen einer Signalstörung im Paralleluniversum fallen heute leider alle Züge aus. Immerhin hat jemand einen Bademantel und heißen Kaffee dabei.",
+      "image": "assets/scenes/02-bahnhof-delay/scene.png",
+      "baseImage": "assets/scenes/02-bahnhof-delay/base.png",
+      "thumb": "assets/scenes/02-bahnhof-delay/thumb.webp",
+      "tiles": {
+        "width": 1344,
+        "height": 756,
+        "cols": 4,
+        "rows": 2,
+        "tileWidth": 336,
+        "tileHeight": 378,
+        "items": [
+          "assets/scenes/02-bahnhof-delay/tiles/t-0-0.webp",
+          "assets/scenes/02-bahnhof-delay/tiles/t-0-1.webp",
+          "assets/scenes/02-bahnhof-delay/tiles/t-0-2.webp",
+          "assets/scenes/02-bahnhof-delay/tiles/t-0-3.webp",
+          "assets/scenes/02-bahnhof-delay/tiles/t-1-0.webp",
+          "assets/scenes/02-bahnhof-delay/tiles/t-1-1.webp",
+          "assets/scenes/02-bahnhof-delay/tiles/t-1-2.webp",
+          "assets/scenes/02-bahnhof-delay/tiles/t-1-3.webp"
+        ]
+      },
+      "targets": [
+        {
+          "id": "niemand",
+          "characterId": "niemand",
+          "label": "Herr Niemand",
+          "hint": "Er wartet völlig entspannt direkt neben dem großen rot-weißen Schnellzug.",
+          "x": 0.546,
+          "y": 0.512,
+          "radius": 0.044,
+          "rx": 0.024,
+          "ry": 0.068
+        },
+        {
+          "id": "taube",
+          "characterId": "taube",
+          "label": "Taube 47",
+          "hint": "Misch dich unten links unter die Croissant-Tauben – eine fällt aus der Reihe!",
+          "x": 0.196,
+          "y": 0.946,
+          "radius": 0.024,
+          "rx": 0.022,
+          "ry": 0.021
+        },
+        {
+          "id": "thermos",
+          "characterId": "thermos",
+          "label": "Geheime Thermoskanne",
+          "hint": "Steht unten in der Mitte auf dem Boden direkt links neben einem gelben Rucksack.",
+          "x": 0.446,
+          "y": 0.94,
+          "radius": 0.026,
+          "rx": 0.015,
+          "ry": 0.028
+        },
+        {
+          "id": "schaffner",
+          "label": "Ratloser Schaffner",
+          "hint": "Vor der Zugspitze rechts zuckt jemand sehr ehrlich mit den Schultern.",
+          "markerColor": "#0284C7",
+          "x": 0.74,
+          "y": 0.65,
+          "radius": 0.048,
+          "rx": 0.042,
+          "ry": 0.075
+        },
+        {
+          "id": "segway",
+          "label": "Segway-Wache",
+          "hint": "In der unteren Mitte rollt die Bahnhofs-Sicherheit tiefenentspannt durchs Chaos.",
+          "markerColor": "#0F766E",
+          "x": 0.58,
+          "y": 0.785,
+          "radius": 0.06,
+          "rx": 0.036,
+          "ry": 0.088
+        },
+        {
+          "id": "sprinter",
+          "label": "Zug-Sprinter",
+          "hint": "Ganz rechts unten rennt ein Pendler mit wehenden Zetteln um sein Leben.",
+          "markerColor": "#EA580C",
+          "x": 0.855,
+          "y": 0.755,
+          "radius": 0.058,
+          "rx": 0.06,
+          "ry": 0.078
+        },
+        {
+          "id": "rotmantel",
+          "label": "Mantel-Doppelgänger",
+          "hint": "Achtung, Falle! Links neben dem Kofferberg steht jemand im roten Mantel mit Sonnenbrille.",
+          "markerColor": "#7C3AED",
+          "x": 0.285,
+          "y": 0.565,
+          "radius": 0.048,
+          "rx": 0.022,
+          "ry": 0.064
+        }
+      ],
+      "storyIntro": {
+        "lines": [
+          {
+            "speakerId": "schaffner",
+            "speakerName": "Ratloser Schaffner",
+            "role": "Gleis-Ansage",
+            "avatar": "assets/scenes/02-bahnhof-delay/speaker-schaffner.webp",
+            "audio": "assets/scenes/02-bahnhof-delay/intro-01.mp3",
+            "voice": "de-de-concierge-1",
+            "fx": "pa-intercom",
+            "text": "Meine Damen und Herren, wegen einer Signalstörung im Paralleluniversum fallen heute leider alle Züge aus!",
+            "style": "overly polite, flustered German railway station announcer, absurdly official and slightly apologetic",
+            "ttsText": "<throat-clearing> Meine Damen und Herren, wegen einer Signalstörung im Paralleluniversum fallen heute leider alle Züge aus!",
+            "audioHash": "8f8e7e98b7a1"
+          },
+          {
+            "speakerId": "niemand",
+            "speakerName": "Herr Niemand",
+            "role": "Zielperson",
+            "voice": "de-de-storyteller-8",
+            "fx": "none",
+            "avatar": "assets/characters/niemand-avatar.webp",
+            "audio": "assets/scenes/02-bahnhof-delay/intro-02.mp3",
+            "text": "Perfekt. Mein Kaffee ist ohnehin noch zu heiß.",
+            "style": "dry, sardonic, completely unfazed deadpan German baritone",
+            "ttsText": "Perfekt. <short pause> Mein Kaffee ist ohnehin noch zu heiß.",
+            "audioHash": "a2f577422e17"
+          }
+        ]
+      },
+      "contentHash": "1881356e7ce1"
+    },
+    {
+      "id": "03-all-inclusive-strand",
+      "order": 3,
+      "title": "Handtuchkrieg am All-Inclusive-Strand",
+      "world": "Weltreise",
+      "style": "Schräger Indie-Comic / Ligne-Claire",
+      "difficulty": 2.5,
+      "difficultyLabel": "Knifflig",
+      "story": "Seit 05:45 Uhr liegen die Handtücher. Die Liegen sind umkämpft, der Sonnenbrand glüht – und irgendwo zwischen Poolbar und Papp-Hai steht Herr Niemand im Frottee-Bademantel.",
+      "image": "assets/scenes/03-all-inclusive-strand/scene.png",
+      "baseImage": "assets/scenes/03-all-inclusive-strand/base.png",
+      "thumb": "assets/scenes/03-all-inclusive-strand/thumb.webp",
+      "tiles": {
+        "width": 2688,
+        "height": 1512,
+        "cols": 4,
+        "rows": 2,
+        "tileWidth": 672,
+        "tileHeight": 756,
+        "items": [
+          "assets/scenes/03-all-inclusive-strand/tiles/t-0-0.webp",
+          "assets/scenes/03-all-inclusive-strand/tiles/t-0-1.webp",
+          "assets/scenes/03-all-inclusive-strand/tiles/t-0-2.webp",
+          "assets/scenes/03-all-inclusive-strand/tiles/t-0-3.webp",
+          "assets/scenes/03-all-inclusive-strand/tiles/t-1-0.webp",
+          "assets/scenes/03-all-inclusive-strand/tiles/t-1-1.webp",
+          "assets/scenes/03-all-inclusive-strand/tiles/t-1-2.webp",
+          "assets/scenes/03-all-inclusive-strand/tiles/t-1-3.webp"
+        ]
+      },
+      "targets": [
+        {
+          "id": "niemand",
+          "characterId": "niemand",
+          "label": "Herr Niemand",
+          "hint": "Völlig falsch angezogen auf den sonnigen Pool-Fliesen rechts oben nahe dem Holzsteg.",
+          "x": 0.638,
+          "y": 0.408,
+          "radius": 0.046,
+          "rx": 0.024,
+          "ry": 0.07
+        },
+        {
+          "id": "taube",
+          "characterId": "taube",
+          "label": "Taube 47",
+          "hint": "Sie sitzt oben in der Mitte auf einer weißen Mauer direkt über dem Mülleimer.",
+          "x": 0.47,
+          "y": 0.157,
+          "radius": 0.026,
+          "rx": 0.022,
+          "ry": 0.021
+        },
+        {
+          "id": "thermos",
+          "characterId": "thermos",
+          "label": "Geheime Thermoskanne",
+          "hint": "Steht am Poolrand direkt bei den Sonnencreme-Flaschen des krebsroten Mannes.",
+          "x": 0.455,
+          "y": 0.61,
+          "radius": 0.024,
+          "rx": 0.015,
+          "ry": 0.028
+        },
+        {
+          "id": "papp-hai",
+          "label": "Papp-Hai-Scherzbold",
+          "hint": "Ganz rechts unten im Meer schleicht sich ein verdächtig grinsender „Hai“ an.",
+          "markerColor": "#0284C7",
+          "x": 0.875,
+          "y": 0.875,
+          "radius": 0.056,
+          "rx": 0.055,
+          "ry": 0.062
+        },
+        {
+          "id": "einhorn-pool",
+          "label": "Einhorn-Luftmatratze",
+          "hint": "Mitten im vollen Pool schwimmt etwas sehr Pinkes mit Horn.",
+          "markerColor": "#DB2777",
+          "x": 0.328,
+          "y": 0.44,
+          "radius": 0.048,
+          "rx": 0.046,
+          "ry": 0.042
+        },
+        {
+          "id": "hut-turm",
+          "label": "Hut-Turm-Händler",
+          "hint": "Oben rechts auf dem Holzsteg läuft ein riesiger Berg aus Strohhüten auf zwei Beinen.",
+          "markerColor": "#B45309",
+          "x": 0.668,
+          "y": 0.232,
+          "radius": 0.054,
+          "rx": 0.052,
+          "ry": 0.088
+        },
+        {
+          "id": "liegestuhl",
+          "label": "Liegestuhl-Streit",
+          "hint": "Unten links ziehen zwei Urlauber mit vollem Einsatz an derselben Liege.",
+          "markerColor": "#EA580C",
+          "x": 0.195,
+          "y": 0.728,
+          "radius": 0.064,
+          "rx": 0.072,
+          "ry": 0.03,
+          "rot": 14
+        }
+      ],
+      "storyIntro": {
+        "lines": [
+          {
+            "speakerId": "urlauber",
+            "speakerName": "05:45-Handtuch-Urlauber",
+            "role": "Liegen-Wächter",
+            "avatar": "assets/scenes/03-all-inclusive-strand/speaker-urlauber.webp",
+            "audio": "assets/scenes/03-all-inclusive-strand/intro-01.mp3",
+            "voice": "de-de-concierge-10",
+            "fx": "none",
+            "text": "Seit fünf Uhr fünfundvierzig liegt mein Handtuch hier! Wer die Liege anfasst, fliegt ins Becken!",
+            "style": "angry, territorial, loud German vacationer fiercely defending his sun lounger, emphatic and gruff",
+            "ttsText": "Seit fünf Uhr fünfundvierzig liegt mein Handtuch hier! <short pause> Wer die Liege anfasst, fliegt ins Becken!",
+            "audioHash": "935f5e7cc4b4"
+          },
+          {
+            "speakerId": "niemand",
+            "speakerName": "Herr Niemand",
+            "role": "Zielperson",
+            "voice": "de-de-storyteller-8",
+            "fx": "none",
+            "avatar": "assets/characters/niemand-avatar.webp",
+            "audio": "assets/scenes/03-all-inclusive-strand/intro-02.mp3",
+            "text": "Keine Panik – im Frottee-Bademantel hab ich meine Liege praktisch an.",
+            "style": "dry, wryly amused, laid-back deadpan German baritone",
+            "ttsText": "Keine Panik – <chuckle> im Frottee-Bademantel hab ich meine Liege praktisch an.",
+            "audioHash": "bf150c6c6234"
+          },
+          {
+            "speakerId": "taube",
+            "speakerName": "Taube 47",
+            "role": "Komplizin",
+            "avatar": "assets/characters/taube-avatar.webp",
+            "sfx": "pigeon-coo",
+            "fx": "none",
+            "text": "Gurr. (Übersetzung: Sonnenbrand Stufe 4.)"
+          }
+        ]
+      },
+      "contentHash": "ace9893541d2"
+    },
+    {
+      "id": "04-openair-festival",
+      "order": 4,
+      "title": "Schlammschlacht am Open-Air-Festival",
+      "world": "Weltreise",
+      "style": "Detailreicher Tusche- & Aquarell-Stil",
+      "difficulty": 3,
+      "difficultyLabel": "Wimmel-Chaos",
+      "story": "Drei Tage Regen, Schlamm bis zum Knöchel und eine Dixi-Schlange bis zum Horizont. Ein Bademantel war hier ehrlich gesagt die vernünftigste Outfit-Wahl.",
+      "image": "assets/scenes/04-openair-festival/scene.png",
+      "baseImage": "assets/scenes/04-openair-festival/base.png",
+      "thumb": "assets/scenes/04-openair-festival/thumb.webp",
+      "tiles": {
+        "width": 2688,
+        "height": 1512,
+        "cols": 4,
+        "rows": 2,
+        "tileWidth": 672,
+        "tileHeight": 756,
+        "items": [
+          "assets/scenes/04-openair-festival/tiles/t-0-0.webp",
+          "assets/scenes/04-openair-festival/tiles/t-0-1.webp",
+          "assets/scenes/04-openair-festival/tiles/t-0-2.webp",
+          "assets/scenes/04-openair-festival/tiles/t-0-3.webp",
+          "assets/scenes/04-openair-festival/tiles/t-1-0.webp",
+          "assets/scenes/04-openair-festival/tiles/t-1-1.webp",
+          "assets/scenes/04-openair-festival/tiles/t-1-2.webp",
+          "assets/scenes/04-openair-festival/tiles/t-1-3.webp"
+        ]
+      },
+      "targets": [
+        {
+          "id": "niemand",
+          "characterId": "niemand",
+          "label": "Herr Niemand",
+          "hint": "Steht in der Bildmitte direkt rechts neben der gelben Mülltonne – diesmal sogar in einer Pfütze!",
+          "x": 0.482,
+          "y": 0.642,
+          "radius": 0.042,
+          "rx": 0.024,
+          "ry": 0.068
+        },
+        {
+          "id": "taube",
+          "characterId": "taube",
+          "label": "Taube 47",
+          "hint": "Behält auf dem Dach des gelben Dixi-Klos rechts den kompletten Überblick.",
+          "x": 0.833,
+          "y": 0.624,
+          "radius": 0.024
+        },
+        {
+          "id": "thermos",
+          "characterId": "thermos",
+          "label": "Geheime Thermoskanne",
+          "hint": "Ganz links unten im Schlamm neben dem Stuhlbein des schlafenden Campers.",
+          "x": 0.081,
+          "y": 0.94,
+          "radius": 0.024,
+          "rx": 0.015,
+          "ry": 0.03
+        },
+        {
+          "id": "schlauchboot",
+          "label": "Schlauchboot-Surfer",
+          "hint": "Vor der großen Bühne wird jemand auf einem orangenen Boot über die Menge getragen.",
+          "markerColor": "#EA580C",
+          "x": 0.382,
+          "y": 0.352,
+          "radius": 0.048
+        },
+        {
+          "id": "banane",
+          "label": "Bananen-Kostüm",
+          "hint": "Rechts der Mitte stapft etwas sehr Gelbes stoisch durch den Matsch.",
+          "markerColor": "#CA8A04",
+          "x": 0.649,
+          "y": 0.732,
+          "radius": 0.054,
+          "rx": 0.034,
+          "ry": 0.088
+        },
+        {
+          "id": "einhorn",
+          "label": "Bier-Einhorn",
+          "hint": "Ganz unten rechts im Vordergrund genießt ein lila Einhorn sein Kaltgetränk.",
+          "markerColor": "#9333EA",
+          "x": 0.627,
+          "y": 0.912,
+          "radius": 0.052,
+          "rx": 0.034,
+          "ry": 0.072
+        },
+        {
+          "id": "beerpong",
+          "label": "Beer-Pong-Tisch",
+          "hint": "Unten links im Matsch wird mit roten Bechern ernsthafter Leistungssport betrieben.",
+          "markerColor": "#0284C7",
+          "x": 0.236,
+          "y": 0.838,
+          "radius": 0.056,
+          "rx": 0.066,
+          "ry": 0.026,
+          "rot": -14
+        }
+      ],
+      "storyIntro": {
+        "lines": [
+          {
+            "speakerId": "festival",
+            "speakerName": "Schlamm-Festival-Typ",
+            "role": "Zeltplatz C",
+            "avatar": "assets/scenes/04-openair-festival/speaker-festival.webp",
+            "audio": "assets/scenes/04-openair-festival/intro-01.mp3",
+            "voice": "de-de-csagent-11",
+            "fx": "outdoor-stage",
+            "text": "Drei Tage Dauerregen, knöcheltiefer Matsch und zwei Stunden Dixi-Schlange – beste Stimmung, Oida!",
+            "style": "ecstatic, slightly hoarse, carefree music festival bro cheering excitedly through the rain, upbeat and loud",
+            "ttsText": "Drei Tage Dauerregen, knöcheltiefer Matsch und zwei Stunden Dixi-Schlange – <chuckle> beste Stimmung, Oida!",
+            "audioHash": "19f783a16b97"
+          },
+          {
+            "speakerId": "niemand",
+            "speakerName": "Herr Niemand",
+            "role": "Zielperson",
+            "voice": "de-de-storyteller-8",
+            "fx": "none",
+            "avatar": "assets/characters/niemand-avatar.webp",
+            "audio": "assets/scenes/04-openair-festival/intro-02.mp3",
+            "text": "Rückblickend war der Bademantel hier die vernünftigste Kleiderwahl.",
+            "style": "dry, matter-of-fact, deadpan ironic German baritone",
+            "ttsText": "Rückblickend <short pause> war der Bademantel hier die vernünftigste Kleiderwahl.",
+            "audioHash": "d9dba4aeed1c"
+          }
+        ]
+      },
+      "contentHash": "c150ab2c74aa"
+    },
+    {
+      "id": "05-mittelalter-messe",
+      "order": 5,
+      "title": "Mittelalter-Turnier mit Sponsoren-Zelt",
+      "world": "Zeitreise",
+      "style": "Feiner Tusche-Wimmelbild-Stil (Ultra-HD)",
+      "difficulty": 4,
+      "difficultyLabel": "Meister-Vorstufe",
+      "story": "Ritter mit Kaffee- und WLAN-Wappen, ein VIP-Sponsorenzelt mit gepanzertem Türsteher und ein Turnierpferd, das lieber in Ruhe grast. Da fällt ein Mann im Bademantel in der Schlange kaum auf.",
+      "image": "assets/scenes/05-mittelalter-messe/scene.png",
+      "baseImage": "assets/scenes/05-mittelalter-messe/base.png",
+      "thumb": "assets/scenes/05-mittelalter-messe/thumb.webp",
+      "tiles": {
+        "width": 2688,
+        "height": 1512,
+        "cols": 4,
+        "rows": 2,
+        "tileWidth": 672,
+        "tileHeight": 756,
+        "items": [
+          "assets/scenes/05-mittelalter-messe/tiles/t-0-0.webp",
+          "assets/scenes/05-mittelalter-messe/tiles/t-0-1.webp",
+          "assets/scenes/05-mittelalter-messe/tiles/t-0-2.webp",
+          "assets/scenes/05-mittelalter-messe/tiles/t-0-3.webp",
+          "assets/scenes/05-mittelalter-messe/tiles/t-1-0.webp",
+          "assets/scenes/05-mittelalter-messe/tiles/t-1-1.webp",
+          "assets/scenes/05-mittelalter-messe/tiles/t-1-2.webp",
+          "assets/scenes/05-mittelalter-messe/tiles/t-1-3.webp"
+        ]
+      },
+      "targets": [
+        {
+          "id": "niemand",
+          "characterId": "niemand",
+          "label": "Herr Niemand",
+          "hint": "Er steht völlig entspannt in der Schlange vor dem VIP-Sponsorenzelt oben rechts.",
+          "x": 0.689,
+          "y": 0.304,
+          "radius": 0.036,
+          "rx": 0.022,
+          "ry": 0.042
+        },
+        {
+          "id": "taube",
+          "characterId": "taube",
+          "label": "Taube 47",
+          "hint": "Auf dem flachen Holzpfosten der Turnierschranke, direkt über einer weißen Taube.",
+          "x": 0.703,
+          "y": 0.49,
+          "radius": 0.017
+        },
+        {
+          "id": "thermos",
+          "characterId": "thermos",
+          "label": "Geheime Thermoskanne",
+          "hint": "Rechts bei den Holzfässern am Rand des Turnierplatzes abgestellt.",
+          "x": 0.86,
+          "y": 0.573,
+          "radius": 0.02,
+          "rx": 0.011,
+          "ry": 0.022
+        },
+        {
+          "id": "kaffee-wappen",
+          "label": "Kaffee-Sponsorenwappen",
+          "hint": "Selbst im Mittelalter wird ordentlich gesponsert: Schau auf die Schilde in der Turniermitte.",
+          "markerColor": "#92400E",
+          "x": 0.533,
+          "y": 0.415,
+          "radius": 0.026
+        },
+        {
+          "id": "pranger-pute",
+          "label": "Pranger-Putenkeule",
+          "hint": "Unten links steckt jemand im Pranger – immerhin gibt’s Verpflegung frei Haus.",
+          "markerColor": "#EA580C",
+          "x": 0.282,
+          "y": 0.892,
+          "radius": 0.046
+        },
+        {
+          "id": "schmied",
+          "label": "Waffenschmied am Amboss",
+          "hint": "Ganz unten links schuftet der Schmied für die nächste Rüstungs-Reparatur.",
+          "markerColor": "#475569",
+          "x": 0.068,
+          "y": 0.868,
+          "radius": 0.046
+        },
+        {
+          "id": "vip-tuersteher",
+          "label": "Gepanzerter VIP-Türsteher",
+          "hint": "Oben rechts lässt ein schwer bewaffneter Ritter nur ausgewählte Gäste ins Zelt.",
+          "markerColor": "#7C3AED",
+          "x": 0.865,
+          "y": 0.246,
+          "radius": 0.044,
+          "rx": 0.034,
+          "ry": 0.058
+        },
+        {
+          "id": "pferd-gras",
+          "label": "Grasfressendes Turnierpferd",
+          "hint": "Mitten in der Arena hat ein Pferd seine eigenen Prioritäten.",
+          "markerColor": "#0F766E",
+          "x": 0.558,
+          "y": 0.576,
+          "radius": 0.052,
+          "rx": 0.064,
+          "ry": 0.072,
+          "rot": 12
+        }
+      ],
+      "storyIntro": {
+        "lines": [
+          {
+            "speakerId": "tuersteher",
+            "speakerName": "Gepanzerter VIP-Türsteher",
+            "role": "Sponsoren-Zelt",
+            "avatar": "assets/scenes/05-mittelalter-messe/speaker-tuersteher.webp",
+            "audio": "assets/scenes/05-mittelalter-messe/intro-01.mp3",
+            "voice": "de-de-csagent-8",
+            "fx": "helmet",
+            "text": "Halt, Sterblicher! Ins Sponsoren-Zelt kommt nur, wer auf der Pergament-Gästeliste steht!",
+            "style": "pompous, booming, dramatic medieval knight bouncer guarding an exclusive VIP tent, gruff and authoritative",
+            "ttsText": "Halt, Sterblicher! <short pause> Ins Sponsoren-Zelt kommt nur, wer auf der Pergament-Gästeliste steht!",
+            "audioHash": "e3cc23004f3d"
+          },
+          {
+            "speakerId": "niemand",
+            "speakerName": "Herr Niemand",
+            "role": "Zielperson",
+            "voice": "de-de-storyteller-8",
+            "fx": "none",
+            "avatar": "assets/characters/niemand-avatar.webp",
+            "audio": "assets/scenes/05-mittelalter-messe/intro-02.mp3",
+            "text": "Schreib mich einfach unter „Niemand“ ein. Steht meistens eh schon drauf.",
+            "style": "dry, deadpan, wryly confident German baritone, unhurried",
+            "ttsText": "Schreib mich einfach unter „Niemand“ ein. <short pause> Steht meistens eh schon drauf.",
+            "audioHash": "b13a1c56cc45"
+          }
+        ]
+      },
+      "contentHash": "e03faa2c1bf6"
+    },
+    {
+      "id": "06-piraten-steueroase",
+      "order": 6,
+      "title": "Die Piraten-Steueroase",
+      "world": "Zeitreise",
+      "style": "Mega-Detail-Tusche (4K)",
+      "difficulty": 4.5,
+      "difficultyLabel": "Wimmel-Wahnsinn",
+      "story": "Briefkasten-Festung, buchstäbliche Geldwäsche in Schaumzubern, ein Hai mit Auktionskelle und ein Schwein, das direkt auf dem roten X schläft. In dieser Steueroase steht Herr Niemand einfach ganz entspannt hinten in der Warteschlange.",
+      "image": "assets/scenes/06-piraten-steueroase/scene.png",
+      "baseImage": "assets/scenes/06-piraten-steueroase/base.png",
+      "thumb": "assets/scenes/06-piraten-steueroase/thumb.webp",
+      "tiles": {
+        "width": 4032,
+        "height": 2268,
+        "cols": 4,
+        "rows": 2,
+        "tileWidth": 1008,
+        "tileHeight": 1134,
+        "items": [
+          "assets/scenes/06-piraten-steueroase/tiles/t-0-0.webp",
+          "assets/scenes/06-piraten-steueroase/tiles/t-0-1.webp",
+          "assets/scenes/06-piraten-steueroase/tiles/t-0-2.webp",
+          "assets/scenes/06-piraten-steueroase/tiles/t-0-3.webp",
+          "assets/scenes/06-piraten-steueroase/tiles/t-1-0.webp",
+          "assets/scenes/06-piraten-steueroase/tiles/t-1-1.webp",
+          "assets/scenes/06-piraten-steueroase/tiles/t-1-2.webp",
+          "assets/scenes/06-piraten-steueroase/tiles/t-1-3.webp"
+        ]
+      },
+      "targets": [
+        {
+          "id": "niemand",
+          "characterId": "niemand",
+          "label": "Herr Niemand",
+          "hint": "Er stellt sich ganz geduldig hinten in der Samtkordel-Schlange am Gold-Schalter an.",
+          "x": 0.481,
+          "y": 0.789,
+          "radius": 0.024,
+          "rx": 0.015,
+          "ry": 0.028
+        },
+        {
+          "id": "taube",
+          "characterId": "taube",
+          "label": "Taube 47",
+          "hint": "Sie überwacht den Luxus-Steg oben rechts von einem einzelnen Holzpfosten aus.",
+          "x": 0.77,
+          "y": 0.197,
+          "radius": 0.013
+        },
+        {
+          "id": "thermos",
+          "characterId": "thermos",
+          "label": "Geheime Thermoskanne",
+          "hint": "Steht auf einem Fass direkt vor dem grünen Gebüsch am Pavillon der Blaskapelle.",
+          "x": 0.607,
+          "y": 0.832,
+          "radius": 0.012,
+          "rx": 0.008,
+          "ry": 0.016
+        },
+        {
+          "id": "skelett-richter",
+          "label": "Skelett-Richter mit Krabbe",
+          "hint": "Oben links auf der Festungsmauer verteilt jemand mit Richterperücke rote Siegel – Autsch am Zeh!",
+          "markerColor": "#64748B",
+          "x": 0.098,
+          "y": 0.152,
+          "radius": 0.025
+        },
+        {
+          "id": "rum-ratten",
+          "label": "Surfende Rum-Ratten",
+          "hint": "Mitte links ist ein Rumfass ausgelaufen – drei kleine Nagetiere nutzen den Bach auf Korken!",
+          "markerColor": "#B45309",
+          "x": 0.12,
+          "y": 0.58,
+          "radius": 0.032
+        },
+        {
+          "id": "auktions-hai",
+          "label": "Auktions-Hai mit Fliege",
+          "hint": "Ganz oben rechts im Wasser neben der Luxusyacht bietet jemand sehr Zähne-fletschend mit.",
+          "markerColor": "#0284C7",
+          "x": 0.882,
+          "y": 0.06,
+          "radius": 0.022,
+          "rx": 0.028,
+          "ry": 0.026
+        },
+        {
+          "id": "schwein-auf-x",
+          "label": "Schwein auf dem roten X",
+          "hint": "Am Strand rechts buddeln drei Piraten daneben – der Schatz liegt wohl unterm Nickerchen!",
+          "markerColor": "#DB2777",
+          "x": 0.854,
+          "y": 0.478,
+          "radius": 0.02
+        },
+        {
+          "id": "pogo-pirat",
+          "label": "Pirat auf Pogo-Holzbein",
+          "hint": "Unten links vor der Werft testet ein gut gelaunter Pirat eine sehr federnde Prothese.",
+          "markerColor": "#0F766E",
+          "x": 0.259,
+          "y": 0.806,
+          "radius": 0.024,
+          "rx": 0.026,
+          "ry": 0.034
+        },
+        {
+          "id": "pelikan-dieb",
+          "label": "Pelikan mit Perücke",
+          "hint": "Direkt über der Hafen-Promenade fliegt ein riesiger Vogel mit fremder Kopfbedeckung davon.",
+          "markerColor": "#7C3AED",
+          "x": 0.514,
+          "y": 0.715,
+          "radius": 0.028,
+          "rx": 0.052,
+          "ry": 0.042,
+          "rot": 18
+        },
+        {
+          "id": "krake-jongleur",
+          "label": "Hut-jonglierende Krake",
+          "hint": "Ganz unten rechts im Meer wirbelt jemand mit acht Armen Hüte, Fernrohr und Rumflasche hoch.",
+          "markerColor": "#EA580C",
+          "x": 0.853,
+          "y": 0.938,
+          "radius": 0.03,
+          "rx": 0.048,
+          "ry": 0.044
+        }
+      ],
+      "storyIntro": {
+        "lines": [
+          {
+            "speakerId": "hai",
+            "speakerName": "Steueroasen-Auktions-Hai",
+            "role": "Auktionator",
+            "avatar": "assets/scenes/06-piraten-steueroase/speaker-hai.webp",
+            "audio": "assets/scenes/06-piraten-steueroase/intro-01.mp3",
+            "voice": "de-de-podcaster-1",
+            "fx": "none",
+            "text": "Grüezi in der Steueroase! Briefkasten-Festung, Schaum-Geldwäsche und null Prozent Reue – wer bietet mit?",
+            "style": "slick, charming, fast-talking shady auctioneer pitching offshore tax havens with a smug grin",
+            "ttsText": "Grüezi in der Steueroase! <short pause> Briefkasten-Festung, Schaum-Geldwäsche und null Prozent Reue – wer bietet mit?",
+            "audioHash": "932e7d0e6eab"
+          },
+          {
+            "speakerId": "niemand",
+            "speakerName": "Herr Niemand",
+            "role": "Zielperson",
+            "voice": "de-de-storyteller-8",
+            "fx": "none",
+            "avatar": "assets/characters/niemand-avatar.webp",
+            "audio": "assets/scenes/06-piraten-steueroase/intro-02.mp3",
+            "text": "Ich stell mich einfach ganz hinten an. Die Schlange bewegt sich ja angenehm langsam.",
+            "style": "dry, relaxed, sarcastically content German baritone",
+            "ttsText": "Ich stell mich einfach ganz hinten an. <sigh> Die Schlange bewegt sich ja angenehm langsam.",
+            "audioHash": "c1499a949a1a"
+          },
+          {
+            "speakerId": "taube",
+            "speakerName": "Taube 47",
+            "role": "Komplizin",
+            "avatar": "assets/characters/taube-avatar.webp",
+            "sfx": "pigeon-coo",
+            "fx": "none",
+            "text": "Gurr. (Übersetzung: Steuerfrei!)"
+          }
+        ]
+      },
+      "contentHash": "60f2164f0ab3"
+    },
+    {
+      "id": "07-drachen-schwarzmarkt",
+      "order": 7,
+      "title": "Der magische Schwarzmarkt & Drachen-TÜV",
+      "world": "Fantasy & Sci-Fi",
+      "style": "Mega-Wimmelbild (23 MP)",
+      "difficulty": 4.5,
+      "difficultyLabel": "Wimmel-Extrem",
+      "story": "Drachen auf der Waage, Abschlepp-Greife mit Warnweste, ein Einhorn bei der Glitzer-Abgasmessung und ein halb im Portal steckender Ritter in Schlafanzughose. Und mitten drin: Herr Niemand neben einem geflügelten Dackel-Drachen.",
+      "image": "assets/scenes/07-drachen-schwarzmarkt/scene.png",
+      "baseImage": "assets/scenes/07-drachen-schwarzmarkt/base.png",
+      "thumb": "assets/scenes/07-drachen-schwarzmarkt/thumb.webp",
+      "tiles": {
+        "width": 6400,
+        "height": 3600,
+        "cols": 4,
+        "rows": 2,
+        "tileWidth": 1600,
+        "tileHeight": 1800,
+        "items": [
+          "assets/scenes/07-drachen-schwarzmarkt/tiles/t-0-0.webp",
+          "assets/scenes/07-drachen-schwarzmarkt/tiles/t-0-1.webp",
+          "assets/scenes/07-drachen-schwarzmarkt/tiles/t-0-2.webp",
+          "assets/scenes/07-drachen-schwarzmarkt/tiles/t-0-3.webp",
+          "assets/scenes/07-drachen-schwarzmarkt/tiles/t-1-0.webp",
+          "assets/scenes/07-drachen-schwarzmarkt/tiles/t-1-1.webp",
+          "assets/scenes/07-drachen-schwarzmarkt/tiles/t-1-2.webp",
+          "assets/scenes/07-drachen-schwarzmarkt/tiles/t-1-3.webp"
+        ]
+      },
+      "targets": [
+        {
+          "id": "niemand",
+          "characterId": "niemand",
+          "label": "Herr Niemand",
+          "hint": "Er steht völlig entspannt direkt neben der hölzernen Drachen-TÜV-Rampe beim Dackel-Drachen.",
+          "x": 0.452,
+          "y": 0.558,
+          "radius": 0.026,
+          "rx": 0.017,
+          "ry": 0.036
+        },
+        {
+          "id": "taube",
+          "characterId": "taube",
+          "label": "Taube 47",
+          "hint": "Sie hat die perfekte Aussicht direkt auf der sonnigen Brüstung der Steinbrücke.",
+          "x": 0.565,
+          "y": 0.617,
+          "radius": 0.014,
+          "rx": 0.016,
+          "ry": 0.018
+        },
+        {
+          "id": "thermos",
+          "characterId": "thermos",
+          "label": "Geheime Thermoskanne",
+          "hint": "Abgestellt auf der hellen Kanalmauer direkt neben dem Jungen mit dem Brot.",
+          "x": 0.751,
+          "y": 0.721,
+          "radius": 0.012,
+          "rx": 0.007,
+          "ry": 0.015
+        },
+        {
+          "id": "greif-teppich",
+          "label": "Abschlepp-Greif mit Teppich",
+          "hint": "Ganz oben links wird ein falsch geparkter Flugteppich gnadenlos an die Kette gelegt.",
+          "markerColor": "#EA580C",
+          "x": 0.135,
+          "y": 0.068,
+          "radius": 0.027,
+          "rx": 0.034,
+          "ry": 0.038
+        },
+        {
+          "id": "drachen-waage",
+          "label": "Drache auf der Waage",
+          "hint": "Oben rechts zieht jemand Rotes ganz verzweifelt den Bauch ein.",
+          "markerColor": "#DC2626",
+          "x": 0.633,
+          "y": 0.088,
+          "radius": 0.028
+        },
+        {
+          "id": "einhorn-test",
+          "label": "Einhorn-Abgastest",
+          "hint": "Links in der umzäunten Koppel pupst ein stolzes Tier Regenbogen-Glitzer ins Messrohr.",
+          "markerColor": "#DB2777",
+          "x": 0.092,
+          "y": 0.485,
+          "radius": 0.028,
+          "rx": 0.044,
+          "ry": 0.032
+        },
+        {
+          "id": "tuev-drache",
+          "label": "Blauer TÜV-Drache",
+          "hint": "Mitten auf der großen Holzrampe wird eine grüne Haken-Plakette geklebt.",
+          "markerColor": "#0284C7",
+          "x": 0.52,
+          "y": 0.44,
+          "radius": 0.036,
+          "rx": 0.052,
+          "ry": 0.04,
+          "rot": 8
+        },
+        {
+          "id": "liebestrank-ritter",
+          "label": "Liebestrank-Ritter",
+          "hint": "Links über dem Vogelkäfig-Platz ist ein lila Fass ausgelaufen – plötzlich mögen sich zwei sehr!",
+          "markerColor": "#9333EA",
+          "x": 0.154,
+          "y": 0.664,
+          "radius": 0.026,
+          "rx": 0.025,
+          "ry": 0.034
+        },
+        {
+          "id": "ork-gaensebluemchen",
+          "label": "Errötender Ork",
+          "hint": "Unten in der Mitte vor dem Brunnen posiert jemand Großes und Grünes schüchtern mit Blümchen.",
+          "markerColor": "#15803D",
+          "x": 0.569,
+          "y": 0.942,
+          "radius": 0.028,
+          "rx": 0.028,
+          "ry": 0.042
+        },
+        {
+          "id": "schlafanzug-portal",
+          "label": "Schlafanzug-Ritter im Portal",
+          "hint": "Ganz unten rechts steckt jemand halb in der Rüstung und halb in gestreifter Schlafhose fest!",
+          "markerColor": "#4F46E5",
+          "x": 0.91,
+          "y": 0.822,
+          "radius": 0.028
+        }
+      ],
+      "storyIntro": {
+        "lines": [
+          {
+            "speakerId": "tuev",
+            "speakerName": "Drachen-TÜV-Prüferin",
+            "role": "Abgasmessung",
+            "avatar": "assets/scenes/07-drachen-schwarzmarkt/speaker-tuev.webp",
+            "audio": "assets/scenes/07-drachen-schwarzmarkt/intro-01.mp3",
+            "voice": "de-de-concierge-2",
+            "fx": "none",
+            "text": "Also wirklich: Einhorn mit Glitzer-Abgaswert im roten Bereich, und der Drache auf der Waage spuckt schon wieder!",
+            "style": "exasperated, strict German vehicle inspector sighing over absurd violations, clipped and official",
+            "ttsText": "<sigh> Also wirklich: Einhorn mit Glitzer-Abgaswert im roten Bereich, und der Drache auf der Waage spuckt schon wieder!",
+            "audioHash": "48df42319979"
+          },
+          {
+            "speakerId": "niemand",
+            "speakerName": "Herr Niemand",
+            "role": "Zielperson",
+            "voice": "de-de-storyteller-8",
+            "fx": "none",
+            "avatar": "assets/characters/niemand-avatar.webp",
+            "audio": "assets/scenes/07-drachen-schwarzmarkt/intro-02.mp3",
+            "text": "Klingt nach einem ganz normalen Montag beim Amt.",
+            "style": "dry, world-weary, deadpan resigned German baritone",
+            "ttsText": "Klingt nach einem ganz normalen Montag beim Amt.",
+            "audioHash": "a0618d9936ad"
+          }
+        ]
+      },
+      "contentHash": "8d45864d2748"
+    }
+  ]
+}

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#201812">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>Wimmelbuch Studio</title>
+  <meta name="wimmelbuch-mode" content="static">
+  <meta name="wimmelbuch-channel" content="dev">
+  <meta name="wimmelbuch-version" content="dev-20270102-144706-s25">
+  <meta name="wimmelbuch-built-at" content="2027-01-02T14:47:06.022Z">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var hasDeepLink = Boolean(params.get('book') || params.get('scene') || params.get('qa') === '1');
+        var qHub = params.get('hub3d');
+        var chMeta = document.querySelector('meta[name="wimmelbuch-channel"]');
+        var prefix = chMeta && chMeta.getAttribute('content') === 'dev' ? 'dev:' : '';
+        var hubPref = localStorage.getItem(prefix + 'wimmelbuch_hub3d_enabled_v1');
+        var direct = localStorage.getItem(prefix + 'wimmelbuch_room_direct_shelf_v1') === '1';
+        var played = sessionStorage.getItem(prefix + 'wimmelbuch_room_intro_played_v1') === '1';
+        var reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var want3d = !window.__OFFLINE_BUNDLE__ && qHub !== '0' && hubPref !== '0' && (!reduced || hubPref === '1' || qHub === '1');
+        if (want3d && !hasDeepLink && !direct && !played && !reduced) {
+          document.documentElement.classList.add('room-door-boot');
+        } else if (want3d && !hasDeepLink) {
+          document.documentElement.classList.add('hub3d-direct-boot');
+        }
+      } catch (e) {
+        // Ignore storage errors
+      }
+    })();
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js"
+    }
+  }
+  </script>
+  <script>window.__WIMMEL_MEDIA_VERSIONS__={"./assets/room-hub/apartment-hub.glb":"8c1c6fec5cc9","./assets/room-hub/hub-env-room-hdr.webp":"70e0773db55a","./assets/room-hub/hub-env-sunset.webp":"ddba94f868e9","./assets/room-hub/hub-lm-arch-main.webp":"ea30462f93b0","./assets/room-hub/hub-lm-arch-trim.webp":"0ae2d145c9a6","./assets/room-hub/hub-lm-furn-hero.webp":"f8464ed78540","./assets/room-hub/hub-lm-furn-props.webp":"5a2ea5b4123d","./assets/room-hub/trophies-s1.glb":"12220fc13d08","./assets/room-hub/trophies-s2.glb":"9f2985620ef2","./assets/trophies/s1/akte-00.webp":"e892db1da7a1","./assets/trophies/s1/akte-01.webp":"f7ccbda21cb5","./assets/trophies/s1/akte-02.webp":"d193f49f2d8c","./assets/trophies/s1/mecha-taube.webp":"b2ee6a953120","./assets/trophies/s2/dlc-staubsauger-pack.webp":"653609d6be48","./assets/trophies/s2/ehren-bohnen.webp":"28e182c1a953","./assets/trophies/s2/gacha-fangball-defekt.webp":"858bf1a25505","./assets/trophies/s2/glatzen-peruecke.webp":"9becde525577","./assets/trophies/s2/kronkorken-quittung.webp":"a728ee40e22a","./assets/trophies/s2/pfeil-fuers-knie.webp":"75d30b47d873","./assets/trophies/s2/quassel-kopf.webp":"e36822f446a7","./assets/trophies/s2/sternen-tuev.webp":"d2a6df42d6fe"};</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="brand-btn" id="btn-home" title="Zur Übersicht">
+        <span class="brand-icon" aria-hidden="true">🔍</span>
+        <span class="brand-title" id="topbar-title">Wimmelbuch Studio</span>
+      </button>
+    </div>
+
+    <nav class="topbar-nav" aria-label="Hauptnavigation">
+      <button class="nav-btn active" data-view="overview" id="nav-overview">Übersicht</button>
+      <button class="nav-btn" data-view="search" id="nav-search">Suchen</button>
+    </nav>
+
+    <div class="topbar-right">
+      <span class="progress-pill" id="global-progress">0 / 0 gefunden</span>
+    </div>
+  </header>
+
+  <div class="update-banner hidden" id="update-banner" role="status" aria-live="polite">
+    <span id="update-banner-text">Neue Version der App verfügbar!</span>
+    <div class="update-banner-actions">
+      <button class="btn-primary btn-xs" id="btn-apply-update">Jetzt aktualisieren</button>
+      <button class="btn-ghost btn-xs" id="btn-dismiss-update" aria-label="Hinweis schließen">✕</button>
+    </div>
+  </div>
+
+  <main id="app-main">
+    <!-- ÜBERSICHT / BÜCHERREGAL & DOPPELSEITEN-BUCH -->
+    <section id="view-overview" class="view active">
+      <div class="library-room-stage" id="library-room-stage" aria-hidden="true">
+        <div class="library-room-pan" id="library-room-pan"></div>
+      </div>
+      <div class="library-wrap">
+        <section class="whats-new-panel shelf-whats-new hidden" id="whats-new-panel" aria-live="polite">
+          <div class="whats-new-head">
+            <div>
+              <span class="whats-new-eyebrow">✨ Was ist neu?</span>
+              <h2 id="whats-new-title">Neue &amp; aktualisierte Welten</h2>
+            </div>
+            <button class="btn-ghost btn-xs" id="btn-dismiss-whats-new" type="button">Alles gelesen</button>
+          </div>
+          <ul class="whats-new-list" id="whats-new-list"></ul>
+        </section>
+
+        <div class="bookshelf-cabinet" id="bookshelf-cabinet" aria-label="Wimmelbuch-Bibliothek">
+          <div class="bookshelf-crown">
+            <div class="bookshelf-crown-copy sr-only">
+              <span class="bookshelf-crown-title">Herr Niemands Bücherregal</span>
+              <span class="bookshelf-crown-hint">Finde 100 % pro Band für das Sammelbild</span>
+            </div>
+            <div class="bookshelf-crown-actions">
+              <div class="settings-menu-wrap">
+                <button class="icon-btn shelf-settings-btn" id="btn-settings-menu" type="button" title="Einstellungen" aria-label="Einstellungen öffnen" aria-expanded="false" aria-controls="settings-popover">⚙️</button>
+                <div class="settings-popover hidden" id="settings-popover" role="menu">
+                  <div class="settings-popover-head">
+                    <strong>Einstellungen</strong>
+                    <button class="btn-ghost btn-xs" id="btn-close-settings" type="button" aria-label="Einstellungen schließen">✕</button>
+                  </div>
+                  <div class="settings-popover-list">
+                    <button class="settings-row" id="btn-sound" type="button" role="menuitem" title="Sound &amp; Haptik an/aus" aria-label="Sound und Haptik umschalten">
+                      <span class="settings-row-icon" id="btn-sound-icon" aria-hidden="true">🔊</span>
+                      <span class="settings-row-label">Sound &amp; Haptik</span>
+                      <span class="settings-row-state" id="btn-sound-state">An</span>
+                    </button>
+                    <button class="settings-row hidden" id="btn-toggle-fullscreen" type="button" role="menuitem" title="Vollbildmodus umschalten" aria-label="Vollbildmodus umschalten" aria-pressed="false">
+                      <span class="settings-row-icon" aria-hidden="true">⛶</span>
+                      <span class="settings-row-label">Vollbildmodus</span>
+                      <span class="settings-row-state" id="btn-fullscreen-state">Aus</span>
+                    </button>
+                    <button class="settings-row" id="btn-toggle-hub3d" type="button" role="menuitem" aria-pressed="true">
+                      <span class="settings-row-icon" aria-hidden="true">🏡</span>
+                      <span class="settings-row-label">3D-Wohnzimmer</span>
+                      <span class="settings-row-state" id="btn-hub3d-state">An</span>
+                    </button>
+                    <button class="settings-row hidden" id="btn-notifications" type="button" role="menuitem" title="Update-Benachrichtigungen an/aus" aria-label="Update-Benachrichtigungen umschalten" aria-pressed="false">
+                      <span class="settings-row-icon" id="btn-notifications-icon" aria-hidden="true">🔕</span>
+                      <span class="settings-row-label">Update-Hinweise</span>
+                      <span class="settings-row-state" id="btn-notifications-state">Aus</span>
+                    </button>
+                    <button class="settings-row hidden" id="btn-check-update" type="button" role="menuitem" title="Nach App-Updates suchen" aria-label="Nach App-Updates suchen">
+                      <span class="settings-row-icon" aria-hidden="true">🔄</span>
+                      <span class="settings-row-label">Nach Updates suchen</span>
+                    </button>
+                    <button class="settings-row" id="btn-replay-intro" type="button" role="menuitem">
+                      <span class="settings-row-icon" aria-hidden="true">🎬</span>
+                      <span class="settings-row-label">Story-Intro abspielen</span>
+                    </button>
+                    <button class="settings-row" id="btn-toggle-direct-shelf" type="button" role="menuitem" aria-pressed="false">
+                      <span class="settings-row-icon" aria-hidden="true">🚪</span>
+                      <span class="settings-row-label">Direkt ins Zimmer</span>
+                      <span class="settings-row-state" id="btn-direct-shelf-state">Aus</span>
+                    </button>
+                    <button class="settings-row" id="btn-toggle-sit-anim" type="button" role="menuitem" aria-pressed="true">
+                      <span class="settings-row-icon" aria-hidden="true">🛋️</span>
+                      <span class="settings-row-label">Kamerafahrt Sessel &amp; Regal</span>
+                      <span class="settings-row-state" id="btn-sit-anim-state">An</span>
+                    </button>
+
+                    <button class="settings-row" id="btn-toggle-freeplay" type="button" role="menuitem" aria-pressed="false">
+                      <span class="settings-row-icon" id="btn-freeplay-icon" aria-hidden="true">🔒</span>
+                      <span class="settings-row-label">Alle Bücher freischalten</span>
+                      <span class="settings-row-state" id="btn-freeplay-state">Aus</span>
+                    </button>
+                    
+                    <button class="settings-row hidden" id="btn-loot-inventory" type="button" role="menuitem">
+                      <span class="settings-row-icon" aria-hidden="true">🎁</span>
+                      <span class="settings-row-label">Loot-Inventar</span>
+                      <span class="settings-row-state" id="btn-loot-inventory-count">0</span>
+                    </button>
+                                        <button class="settings-row" id="btn-backup-open" type="button" role="menuitem">
+                      <span class="settings-row-icon" aria-hidden="true">💾</span>
+                      <span class="settings-row-label">Spielstand sichern / laden</span>
+                    </button>
+
+                    <button class="settings-row hidden" id="btn-toggle-qa" type="button" role="menuitem" aria-pressed="false">
+                      <span class="settings-row-icon" aria-hidden="true">🛠️</span>
+                      <span class="settings-row-label">Prüf-Modus</span>
+                      <span class="settings-row-state" id="btn-qa-state">Aus</span>
+                    </button>
+                                        <button class="settings-row is-danger" id="btn-reset-progress" type="button" role="menuitem">
+                      <span class="settings-row-icon" aria-hidden="true">🗑️</span>
+                      <span class="settings-row-label">Fortschritt zurücksetzen</span>
+                    </button>
+                  </div>
+                  <p class="app-version-label" id="app-version-label" role="button" tabindex="0">Wimmelbuch Studio · Info</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="bookshelf-tiers" id="bookshelf-tiers"></div>
+          <div class="bookshelf-base" aria-hidden="true"></div>
+        </div>
+
+        <div class="book-reader-stage hidden" id="book-reader-stage" role="dialog" aria-modal="true" aria-labelledby="book-reader-title">
+          <div class="book-reader-backdrop" id="book-reader-backdrop" aria-hidden="true"></div>
+          <div class="book-reader-shell">
+            <div class="book-reader-topbar">
+              <button type="button" class="btn-ghost btn-xs book-back-btn" id="btn-close-book-reader">← Ins Regal</button>
+              <strong class="book-reader-title sr-only" id="book-reader-title"></strong>
+              <span class="book-page-counter sr-only" id="book-page-counter">Cover</span>
+            </div>
+
+            <div class="book-stage-body" id="book-stage-body">
+              <button type="button" class="book-nav-arrow book-nav-prev" id="btn-book-prev-page" aria-label="Vorherige Seite">‹</button>
+
+              <div class="book-cover-panel" id="book-cover-panel"></div>
+
+              <div class="book-spread-wrap hidden" id="book-spread-wrap">
+                <div class="book-spread-board">
+                  <span class="book-bookmark-ribbon" aria-hidden="true"></span>
+                  <div class="book-page book-page-left" id="book-page-left"></div>
+                  <div class="book-gutter" aria-hidden="true"></div>
+                  <div class="book-page book-page-right" id="book-page-right"></div>
+                  <div class="book-turn-leaf" id="book-turn-leaf" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <button type="button" class="book-nav-arrow book-nav-next" id="btn-book-next-page" aria-label="Nächste Seite">›</button>
+            </div>
+
+            <nav class="book-page-strip" id="book-page-strip" aria-label="Buchseiten"></nav>
+          </div>
+        </div>
+      </div>
+      <div class="boot-skip-hint hidden" id="boot-skip-hint" role="status" aria-live="polite">Nochmal tippen zum Überspringen</div>
+
+      <div class="room-door-screen is-loading-3d hidden" id="room-door-screen" role="dialog" aria-modal="true" aria-label="Wohnungstür von Herr Niemand">
+        <img class="room-door-poster" id="room-door-poster" alt="Wohnungstür von Herr Niemand">
+        <div class="room-door-scrim" aria-hidden="true"></div>
+        <div class="room-door-dock">
+          <div class="room-door-loader" id="room-door-loader" aria-live="polite">
+            <div class="hub3d-progress-head">
+              <span class="hub3d-progress-label" id="room-door-loader-label">3D-Wohnzimmer wird vorbereitet …</span>
+              <span class="hub3d-progress-pct" id="room-door-loader-pct">0 %</span>
+            </div>
+            <div class="hub3d-progress-track" id="room-door-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="room-door-loader-label">
+              <div class="hub3d-progress-fill" id="room-door-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+          <span class="room-door-badge">🏠 Wohnung von Herr Niemand</span>
+          <button type="button" class="room-door-enter-btn" id="btn-room-enter">🚪 Eintreten</button>
+          <button type="button" class="room-door-direct-btn" id="btn-room-enter-direct">Direkt ins Zimmer ›</button>
+        </div>
+      </div>
+      <script>
+        (function () {
+          if (!document.documentElement.classList.contains('room-door-boot')) return;
+          var img = document.getElementById('room-door-poster');
+          if (!img) return;
+          var isMobile = window.innerHeight > window.innerWidth;
+          img.setAttribute(
+            'src',
+            isMobile ? './assets/room-tour/door-poster-mobile.webp' : './assets/room-tour/door-poster-desktop.webp'
+          );
+        })();
+      </script>
+    </section>
+
+    <!-- INTERAKTIVE SUCHE -->
+    <section id="view-search" class="view">
+      <div class="search-layout">
+        <div class="sidebar-backdrop hidden" id="sidebar-backdrop" aria-hidden="true"></div>
+        <aside class="search-sidebar" id="search-sidebar">
+          <div class="sheet-drag-handle" id="sheet-drag-handle" aria-hidden="true"><span></span></div>
+          <div class="sidebar-sticky-head">
+            <div class="sidebar-head">
+              <button class="btn-ghost btn-xs" id="btn-back-overview">← Übersicht</button>
+              <span class="chapter-pill" id="scene-chapter">Kapitel 1</span>
+              <span class="timer-badge" id="scene-timer" title="Suchzeit">⏱ 00:00</span>
+              <button class="btn-ghost btn-xs mobile-close-sidebar" id="btn-close-sidebar" aria-label="Suchliste schließen">✕</button>
+            </div>
+            <div class="sidebar-title-row">
+              <h2 class="scene-title" id="scene-title"></h2>
+              <div class="sidebar-title-actions">
+                <button class="story-toggle-btn story-intro-btn hidden" id="btn-replay-story-intro" type="button" title="Gesprochene Einleitung abspielen">🎙️ Intro</button>
+                <button class="story-toggle-btn" id="btn-toggle-story" type="button" aria-expanded="false" aria-controls="scene-story-drawer">📖 Story</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="scene-story-drawer" id="scene-story-drawer">
+            <div class="scene-meta-row">
+              <span class="meta-tag" id="scene-world"></span>
+              <span class="meta-tag meta-tag-soft" id="scene-style"></span>
+              <span class="meta-tag meta-tag-variant hidden" id="scene-variant-pill"></span>
+            </div>
+            <div class="scene-difficulty-row">
+              <span class="stars" id="scene-stars"></span>
+              <span class="diff-label" id="scene-diff-label"></span>
+            </div>
+            <p class="scene-story" id="scene-story"></p>
+            <button type="button" class="story-drawer-replay hidden" id="btn-drawer-replay-intro">🎙️ Einleitung nochmal anhören</button>
+          </div>
+
+          <div class="targets-header">
+            <div class="target-filter-tabs" role="tablist" aria-label="Suchziele filtern">
+              <button type="button" class="filter-tab" id="filter-open" data-filter="open" role="tab" aria-selected="false">Offen (0)</button>
+              <button type="button" class="filter-tab active" id="filter-all" data-filter="all" role="tab" aria-selected="true">Alle (0)</button>
+            </div>
+            <strong id="scene-found-count">0 / 0</strong>
+          </div>
+          <div class="targets-list" id="targets-list"></div>
+
+          <div class="hint-box hidden" id="hint-box">
+            <div class="hint-box-title" id="hint-box-title">Hinweis</div>
+            <p id="hint-box-text"></p>
+          </div>
+
+          <div class="sidebar-footer">
+
+            <button class="btn-secondary btn-sm w-full" id="btn-toggle-solutions">👁 Alle Lösungen zeigen</button>
+                        <div class="nav-pair">
+              <button class="btn-ghost btn-sm" id="btn-prev-scene">← Vorherige</button>
+              <button class="btn-ghost btn-sm" id="btn-next-scene">Nächste →</button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="viewer-column">
+          <div class="viewer-shell" id="search-viewer-shell">
+            <div class="edge-back-indicator" id="edge-back-indicator" aria-hidden="true">←</div>
+            <div class="viewer-hud-top-left">
+              <button class="hud-pill-btn mobile-only-btn" id="btn-mobile-back" title="Zur Übersicht" aria-label="Zur Übersicht">←</button>
+              <button class="sidebar-toggle-btn" id="btn-toggle-sidebar" title="Suchliste ein-/ausklappen">
+                <span aria-hidden="true">☰</span>
+                <span class="sidebar-toggle-label">Ziele</span>
+                <span class="sidebar-toggle-count" id="hud-found-count">0/0</span>
+              </button>
+            </div>
+
+            <div class="qa-toolbar hidden" id="qa-toolbar" role="toolbar" aria-label="Prüf-Modus Werkzeuge">
+              <button type="button" class="qa-tool-btn is-active" id="btn-qa-frames" title="Erkennungsrahmen &amp; Namen ein-/ausblenden">🎯 Rahmen</button>
+              <button type="button" class="qa-tool-btn" id="btn-qa-seams" title="Kachelnähte ein-/ausblenden"># Nähte</button>
+              <button type="button" class="qa-tool-btn" id="btn-qa-pin" title="Tippen zum Fehler pinnen">📌 Pinnen</button>
+              <button type="button" class="qa-tool-btn" id="btn-qa-reviewed" title="Welt als geprüft markieren">✅ Geprüft</button>
+              <button type="button" class="qa-tool-btn is-report" id="btn-qa-report" title="Gespeicherte Pins anzeigen">📋 <span id="qa-pin-count">0</span></button>
+            </div>
+                        <div class="floating-hint-chip hidden" id="floating-hint-chip" role="status" aria-live="polite">
+              <div class="hint-chip-body">
+                <strong id="hint-chip-title">💡 Tipp</strong>
+                <span id="hint-chip-text"></span>
+              </div>
+              <div class="hint-chip-actions">
+                <button type="button" class="hint-chip-next" id="btn-hint-chip-next">Tipp 2/3</button>
+                <button type="button" class="hint-chip-close" id="btn-hint-chip-close" aria-label="Tipp schließen">✕</button>
+              </div>
+            </div>
+            <div class="boss-hud hidden" id="boss-hud" aria-live="polite">
+              <div class="boss-hud-top">
+                <span class="boss-hud-name">🤖 MECHA-TAUBE 4700</span>
+                <span class="boss-hud-phase" id="boss-hud-phase">Phase 1/3</span>
+                <span class="boss-hud-timer" id="boss-hud-timer">⏱ 00:00.0</span>
+              </div>
+              <div class="boss-hp-track" id="boss-hp-track" aria-label="Boss-Lebenspunkte"></div>
+              <div class="boss-hud-sub">
+                <span id="boss-hud-phase-title">Rüstung &amp; Schilde knacken</span>
+                <strong id="boss-hud-hp-text">15 / 15 HP</strong>
+              </div>
+            </div>
+            <div class="boss-phase-banner hidden" id="boss-phase-banner" aria-live="assertive"></div>
+            <div class="boss-splat-layer hidden" id="boss-splat-layer"></div>
+            <div class="viewer-canvas" id="search-viewer"></div>
+
+            <div class="viewer-canvas viewer-3d-canvas hidden" id="search-viewer-3d"></div>
+            <div class="viewer-3d-zones hidden" id="viewer-3d-zones" role="toolbar" aria-label="3D Kamera-Zonen"></div>
+                        <div class="tutorial-coach-slot hidden" id="tutorial-coach-slot"></div>
+            <div class="viewer-controls">
+              <button class="ctrl-btn" id="btn-zoom-in" title="Vergrößern (+)" aria-label="Vergrößern">+</button>
+              <button class="ctrl-btn" id="btn-zoom-out" title="Verkleinern (-)" aria-label="Verkleinern">−</button>
+              <button class="ctrl-btn" id="btn-zoom-fit" title="Vollfläche / Einpassen" aria-label="Vollfläche oder Einpassen">⤢</button>
+              <button class="ctrl-btn ctrl-markers is-active" id="btn-toggle-found-markers" title="Fund-Markierungen ausblenden" aria-label="Fund-Markierungen ein- oder ausblenden" aria-pressed="true">👁</button>
+              <button class="ctrl-btn ctrl-fullscreen hidden" id="btn-fullscreen" title="Vollbild an/aus" aria-label="Vollbild umschalten">⛶</button>
+              <span class="zoom-readout" id="zoom-readout">100%</span>
+            </div>
+            <div class="scene-complete-banner hidden" id="scene-complete-banner">
+              <div class="complete-inner">
+                <span class="complete-emoji">🎉</span>
+                <div>
+                  <strong>Alles gefunden!</strong>
+                  <p id="complete-stats">Super Augen!</p>
+                </div>
+                <button class="btn-primary btn-sm" id="btn-complete-next">Weiter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-backdrop hidden" id="scene-reset-modal" role="dialog" aria-modal="true" aria-labelledby="scene-reset-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">🔄 Welt aktualisiert</span>
+          <h2 id="scene-reset-title">Geänderte Inhalte erkannt</h2>
+        </div>
+        <button class="btn-ghost btn-xs" id="btn-close-reset-modal" type="button" aria-label="Später entscheiden">✕</button>
+      </div>
+      <p class="modal-intro">Folgende bereits gespielte Welten wurden aktualisiert. Möchtest du sie neu starten oder deinen bisherigen Fortschritt behalten?</p>
+      <div class="reset-scene-list" id="reset-scene-list"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">💾 Offline-Sicherung</span>
+          <h2 id="backup-modal-title">Spielstand sichern / laden</h2>
+        </div>
+        <button class="btn-ghost btn-xs" id="btn-close-backup-modal" type="button" aria-label="Schließen">✕</button>
+      </div>
+      <p class="modal-intro">Sichere deinen kompletten Fortschritt als Code (z.&nbsp;B. für einen Handywechsel) – komplett offline ohne Account.</p>
+      <div class="backup-section backup-auto-section hidden" id="backup-auto-section">
+        <label class="backup-label">Automatische Sicherung vor Staffel-1-Neustart</label>
+        <p class="backup-auto-hint">Dein Spielstand vor dem Neustart wurde automatisch lokal gesichert.</p>
+        <div class="backup-auto-actions">
+          <button type="button" class="btn-primary btn-sm" id="btn-backup-restore-auto">♻️ Alten Spielstand wiederherstellen</button>
+          <button type="button" class="btn-ghost btn-sm" id="btn-backup-copy-auto">📋 Sicherung kopieren</button>
+        </div>
+      </div>
+      <div class="backup-section">
+        <label class="backup-label" for="backup-export-text">Export-Code (alle Bücher &amp; Boss-Rekorde)</label>
+        <textarea class="backup-textarea" id="backup-export-text" rows="3" readonly></textarea>
+        <button type="button" class="btn-primary btn-sm" id="btn-backup-copy">📋 Code kopieren</button>
+      </div>
+      <div class="backup-section">
+        <label class="backup-label" for="backup-import-text">Backup-Code einfügen &amp; laden</label>
+        <textarea class="backup-textarea" id="backup-import-text" rows="3" placeholder="WB1-… hier einfügen"></textarea>
+        <button type="button" class="btn-secondary btn-sm" id="btn-backup-import">📥 Spielstand wiederherstellen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="book-unlock-modal" role="dialog" aria-modal="true" aria-labelledby="book-unlock-title">
+    <canvas class="book-unlock-confetti" id="book-unlock-confetti" aria-hidden="true"></canvas>
+    <div class="modal-card book-unlock-card">
+      <div class="book-unlock-eyebrow">🔓 Neues Buch freigeschaltet!</div>
+      <div class="book-unlock-cover-wrap" id="book-unlock-cover-wrap">
+        <img id="book-unlock-cover" src="" alt="Freigeschaltetes Buch">
+      </div>
+      <h2 id="book-unlock-title">Buch freigeschaltet</h2>
+      <p class="book-unlock-subtitle" id="book-unlock-subtitle"></p>
+      <div class="book-unlock-actions">
+        <button type="button" class="btn-primary btn-lg" id="btn-unlock-open-book">📚 Buch jetzt öffnen →</button>
+        <button type="button" class="btn-ghost btn-sm" id="btn-unlock-stay">Noch kurz schauen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="qa-pin-modal" role="dialog" aria-modal="true" aria-labelledby="qa-pin-title">
+    <div class="modal-card qa-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">📌 Fehler-Pin</span>
+          <h2 id="qa-pin-title">Stelle markieren</h2>
+        </div>
+        <button class="btn-ghost btn-xs" id="btn-close-qa-pin" type="button" aria-label="Abbrechen">✕</button>
+      </div>
+      <div class="qa-pin-preview-row">
+        <img id="qa-pin-thumb" class="qa-pin-thumb" src="" alt="Ausschnitt">
+        <div class="qa-pin-meta">
+          <div id="qa-pin-coords" class="qa-pin-coords">x=0.0000, y=0.0000</div>
+          <div id="qa-pin-target-info" class="qa-pin-target-info hidden"></div>
+        </div>
+      </div>
+      <div class="qa-cat-grid" id="qa-cat-grid"></div>
+      <input type="text" class="qa-note-input" id="qa-pin-note" maxlength="220" placeholder="Kurze Notiz (optional, z. B. halber Arm / Rahmen links)">
+      <div class="qa-modal-actions">
+        <button type="button" class="btn-primary btn-sm" id="btn-save-qa-pin">💾 Pin speichern</button>
+        <button type="button" class="btn-ghost btn-sm" id="btn-cancel-qa-pin">Abbrechen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="qa-report-modal" role="dialog" aria-modal="true" aria-labelledby="qa-report-title">
+    <div class="modal-card qa-modal-card qa-report-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">🛠️ QA-Prüfbericht</span>
+          <h2 id="qa-report-title">Gemerkte Fehler-Pins</h2>
+        </div>
+        <button class="btn-ghost btn-xs" id="btn-close-qa-report" type="button" aria-label="Schließen">✕</button>
+      </div>
+      <div class="qa-scope-bar" id="qa-report-scope-bar" role="tablist" aria-label="Pins filtern">
+        <button type="button" class="qa-scope-btn is-active" id="btn-qa-scope-all" role="tab" aria-selected="true">Alle (0)</button>
+        <button type="button" class="qa-scope-btn" id="btn-qa-scope-scene" role="tab" aria-selected="false">Aktuelle Welt (0)</button>
+      </div>
+      <div class="qa-pins-list" id="qa-pins-list"></div>
+      <div class="qa-report-actions">
+        <button type="button" class="btn-primary btn-sm" id="btn-qa-copy-report">📋 Für Chat kopieren</button>
+        <a class="btn-secondary btn-sm qa-issue-link" id="btn-qa-github-issue" href="#" target="_blank" rel="noopener">🐙 GitHub Issue öffnen</a>
+        <button type="button" class="btn-ghost btn-sm qa-clear-btn" id="btn-qa-clear-pins">🗑️ Alle löschen</button>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="modal-backdrop hidden" id="loot-inventory-modal" role="dialog" aria-modal="true" aria-labelledby="loot-inventory-title">
+    <div class="modal-card loot-inventory-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">🎁 Staffel 2 · Sammler-Schrott</span>
+          <h2 id="loot-inventory-title">Loot-Inventar</h2>
+        </div>
+        <button class="btn-ghost btn-xs" id="btn-close-loot-modal" type="button" aria-label="Schließen">✕</button>
+      </div>
+      <p class="modal-intro" id="loot-inventory-summary">Sammle versteckte Legendäre Lootboxen in den Gaming-Welten, um absurde Müll-Trophäen freizuschalten.</p>
+      <div class="loot-inventory-grid" id="loot-inventory-list"></div>
+    </div>
+  </div>
+  
+  <div class="hub3d-stage hidden" id="hub3d-stage" role="dialog" aria-modal="true" aria-label="3D-Wohnzimmer">
+    <div class="hub3d-canvas-host" id="hub3d-canvas-host"></div>
+    <div class="hub3d-hotspots hidden" id="hub3d-hotspots"></div>
+    <div class="hub3d-topbar">
+      <div class="hub3d-topbar-left">
+        <button type="button" class="hub3d-pill-btn hidden" id="btn-hub3d-back">← Ins Zimmer</button>
+        <button type="button" class="hub3d-pill-btn is-accent hidden" id="btn-hub3d-archive">🏆 Sammel-Archiv</button>
+      </div>
+      <div class="hub3d-topbar-right">
+
+        <span class="hub3d-perf-pill" id="hub3d-perf" aria-live="off">…</span>
+              </div>
+    </div>
+    <div class="hub3d-book-card hidden" id="hub3d-book-card" aria-live="polite"></div>
+    <div class="hub3d-inspect-backdrop hidden" id="hub3d-inspect-backdrop" aria-hidden="true"></div>
+    <div class="hub3d-inspect-hint hidden" id="hub3d-inspect-hint" role="status" aria-live="polite">↻ Ziehen zum Drehen · Tippen oder Esc zum Schließen</div>
+    <div class="hub3d-collectible-card hidden" id="hub3d-collectible-card" aria-live="polite"></div>
+    <aside class="hub3d-options-panel hidden" id="hub3d-options-panel" aria-label="Optionen"></aside>
+    <nav class="hub3d-dock hidden" id="hub3d-dock" aria-label="Wohnzimmer-Stationen">
+      <button type="button" class="hub3d-dock-btn is-active" data-station="hub"><span class="hub3d-dock-icon" aria-hidden="true">🏡</span><span class="hub3d-dock-label">Zimmer</span></button>
+      <button type="button" class="hub3d-dock-btn" data-station="shelf"><span class="hub3d-dock-icon" aria-hidden="true">📚</span><span class="hub3d-dock-label">Regal</span></button>
+      <button type="button" class="hub3d-dock-btn" data-station="desk"><span class="hub3d-dock-icon" aria-hidden="true">📌</span><span class="hub3d-dock-label">Pinnwand</span></button>
+      <button type="button" class="hub3d-dock-btn" data-station="bar"><span class="hub3d-dock-icon" aria-hidden="true">⚙️</span><span class="hub3d-dock-label">Optionen</span></button>
+      <button type="button" class="hub3d-dock-btn" data-station="door"><span class="hub3d-dock-icon" aria-hidden="true">🚪</span><span class="hub3d-dock-label">Flur</span></button>
+      <button type="button" class="hub3d-dock-btn" data-station="vitrine"><span class="hub3d-dock-icon" aria-hidden="true">🏆</span><span class="hub3d-dock-label">Vitrine</span></button>
+    </nav>
+    <div class="hub3d-door-overlay hidden" id="hub3d-door-overlay">
+      <div class="room-door-dock">
+        <span class="room-door-badge">🏠 Wohnung von Herr Niemand</span>
+        <button type="button" class="room-door-enter-btn" id="btn-hub3d-enter">🚪 Eintreten</button>
+        <button type="button" class="room-door-direct-btn" id="btn-hub3d-direct">Direkt ins Zimmer ›</button>
+      </div>
+    </div>
+    <div class="hub3d-loading" id="hub3d-loading" role="status" aria-live="polite">
+      <div class="hub3d-splash-card">
+        <div class="hub3d-splash-emblem" aria-hidden="true">🏡</div>
+        <span class="hub3d-splash-eyebrow">Wimmelbuch Studio · 3D-Wohnzimmer</span>
+        <h2 class="hub3d-splash-title">Wohnung von Herr Niemand</h2>
+        <div class="hub3d-splash-progress">
+          <div class="hub3d-progress-head">
+            <span class="hub3d-progress-label" id="hub3d-loading-label">3D-Wohnzimmer wird geladen …</span>
+            <span class="hub3d-progress-pct" id="hub3d-loading-pct">0 %</span>
+          </div>
+          <div class="hub3d-progress-track" id="hub3d-loading-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="hub3d-loading-label">
+            <div class="hub3d-progress-fill" id="hub3d-loading-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <p class="hub3d-splash-tip">☕ Kaffee ist warm · Regale &amp; Vitrine werden vorbereitet</p>
+      </div>
+    </div>
+    <div class="boot-skip-hint hidden" id="hub3d-skip-hint" role="status" aria-live="polite">Nochmal tippen zum Überspringen</div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="hub3d-collectibles-modal" role="dialog" aria-modal="true" aria-labelledby="hub3d-collectibles-title">
+    <div class="modal-card hub3d-collectibles-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">🏆 Glas-Vitrine &amp; Pinnwand</span>
+          <h2 id="hub3d-collectibles-title">Sammel-Archiv</h2>
+        </div>
+        <button class="btn-ghost btn-xs" id="btn-close-hub3d-collectibles" type="button" aria-label="Schließen">✕</button>
+      </div>
+      <p class="modal-intro" id="hub3d-collectibles-summary">Alle Trophäen, Sammelbilder &amp; Urkunden im Überblick.</p>
+      <div class="hub3d-archive-tabs" role="tablist" aria-label="Sammel-Kategorien">
+        <button type="button" class="hub3d-archive-tab is-active" data-collectibles-tab="trophies" role="tab" aria-selected="true">🏆 Trophäen</button>
+        <button type="button" class="hub3d-archive-tab" data-collectibles-tab="pinboard" role="tab" aria-selected="false">📌 Urkunden &amp; Sammelbilder</button>
+      </div>
+      <div class="hub3d-archive-list" id="hub3d-collectibles-list"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop confirm-modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-message">
+    <div class="modal-card confirm-modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow" id="confirm-modal-eyebrow">⚠️ Bestätigung</span>
+          <h2 id="confirm-modal-title">Wirklich ausführen?</h2>
+        </div>
+        <button class="btn-ghost btn-xs modal-close-btn" id="btn-confirm-close" type="button" aria-label="Abbrechen">✕</button>
+      </div>
+      <p class="modal-intro confirm-modal-message" id="confirm-modal-message"></p>
+      <div class="confirm-modal-actions">
+        <button type="button" class="btn-ghost btn-sm" id="btn-confirm-cancel">Abbrechen</button>
+        <button type="button" class="btn-primary btn-sm confirm-modal-ok" id="btn-confirm-ok">Bestätigen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

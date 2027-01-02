@@ -1,0 +1,422 @@
+{
+  "static": true,
+  "channel": "dev",
+  "multiBook": true,
+  "defaultBook": "herr-niemand-tutorial",
+  "books": [
+    {
+      "id": "herr-niemand-tutorial",
+      "season": 1,
+      "seasonTitle": "Staffel I · Die Bademantel-Akten",
+      "order": 1,
+      "isTutorial": true,
+      "hasBoss": false,
+      "title": "Herr Niemand – Flucht durchs Treppenhaus",
+      "subtitle": "Prolog im Altbau · 6 Suchziele zum Warmwerden",
+      "badgeText": "AKTE 00 · PROLOG",
+      "cover": "./books/herr-niemand-tutorial/assets/cover.webp",
+      "coverLayout": "spread-wrap",
+      "primaryColor": "#9F1239",
+      "accentColor": "#D97706",
+      "paperColor": "#FAF8F3",
+      "spineTitle": "Flucht durchs Treppenhaus",
+      "spineTag": "AKTE 00",
+      "author": "Wimmelbuch Studio · Akte 00",
+      "devOnly": false,
+      "sceneCount": 1,
+      "totalTargets": 6,
+      "scenes": [
+        {
+          "id": "01-tag-1-treppenhaus",
+          "title": "Tag 1: Im Treppenhaus & vor der Haustür",
+          "contentHash": "e3113f69d5b9"
+        }
+      ]
+    },
+    {
+      "id": "herr-niemand",
+      "season": 1,
+      "seasonTitle": "Staffel I · Die Bademantel-Akten",
+      "order": 2,
+      "isTutorial": false,
+      "hasBoss": false,
+      "title": "Herr Niemand – Bademantel im Ausnahmezustand",
+      "subtitle": "7 satirische Wimmelwelten zwischen Flohmarkt & Drachen-TÜV",
+      "badgeText": "AKTE 01 · 7 WELTEN",
+      "cover": "./books/herr-niemand/assets/cover.webp",
+      "coverLayout": "full",
+      "primaryColor": "#881337",
+      "accentColor": "#D97706",
+      "paperColor": "#FAF8F3",
+      "spineTitle": "Im Ausnahmezustand",
+      "spineTag": "AKTE 01",
+      "author": "Wimmelbuch Studio · Akte 01",
+      "devOnly": false,
+      "sceneCount": 7,
+      "totalTargets": 56,
+      "scenes": [
+        {
+          "id": "01-flohmarkt",
+          "title": "Sonntag auf dem Großstadt-Flohmarkt",
+          "contentHash": "90a3e0b1a3fb"
+        },
+        {
+          "id": "02-bahnhof-delay",
+          "title": "Hauptbahnhof: +145 Minuten Verspätung",
+          "contentHash": "1881356e7ce1"
+        },
+        {
+          "id": "03-all-inclusive-strand",
+          "title": "Handtuchkrieg am All-Inclusive-Strand",
+          "contentHash": "ace9893541d2"
+        },
+        {
+          "id": "04-openair-festival",
+          "title": "Schlammschlacht am Open-Air-Festival",
+          "contentHash": "c150ab2c74aa"
+        },
+        {
+          "id": "05-mittelalter-messe",
+          "title": "Mittelalter-Turnier mit Sponsoren-Zelt",
+          "contentHash": "e03faa2c1bf6"
+        },
+        {
+          "id": "06-piraten-steueroase",
+          "title": "Die Piraten-Steueroase",
+          "contentHash": "60f2164f0ab3"
+        },
+        {
+          "id": "07-drachen-schwarzmarkt",
+          "title": "Der magische Schwarzmarkt & Drachen-TÜV",
+          "contentHash": "8d45864d2748"
+        }
+      ]
+    },
+    {
+      "id": "herr-niemand-weltreise",
+      "season": 1,
+      "seasonTitle": "Staffel I · Die Bademantel-Akten",
+      "order": 3,
+      "isTutorial": false,
+      "hasBoss": true,
+      "title": "Herr Niemand – Durch Raum, Zeit & Bürokratie",
+      "subtitle": "8 abgründige Epochen-Welten · Ab 18",
+      "badgeText": "AKTE 02 · AB 18",
+      "cover": "./books/herr-niemand-weltreise/assets/cover.webp",
+      "coverLayout": "spread-wrap",
+      "primaryColor": "#7F1D1D",
+      "accentColor": "#D97706",
+      "paperColor": "#FAF7F0",
+      "spineTitle": "Raum, Zeit & Bürokratie",
+      "spineTag": "AKTE 02",
+      "author": "Wimmelbuch Studio · Akte 02",
+      "devOnly": false,
+      "sceneCount": 8,
+      "totalTargets": 106,
+      "scenes": [
+        {
+          "id": "01-rom-streitwagen-stau",
+          "title": "Antikes Rom im Streitwagen-Stau",
+          "contentHash": "f5f9a43bc133"
+        },
+        {
+          "id": "02-wikinger-moebelhaus",
+          "title": "Das Wikinger-Möbelhaus „SKÅL-BÄU“",
+          "contentHash": "3bad7bae8bf4"
+        },
+        {
+          "id": "03-80er-freibad",
+          "title": "80er-Jahre-Freibad & Pommes-Schlange",
+          "contentHash": "afa8120f9ef8"
+        },
+        {
+          "id": "04-steampunk-bahnhof",
+          "title": "Steampunk-Bahnhof (+90 Min.)",
+          "contentHash": "df6bd56dfcc6"
+        },
+        {
+          "id": "05-zauberschule-pruefung",
+          "title": "Zauber-Akademie im Prüfungsstress",
+          "contentHash": "51c73a5a195e"
+        },
+        {
+          "id": "06-dino-freizeitpark",
+          "title": "Der Dinosaurier-Freizeitpark (TÜV abgelaufen)",
+          "contentHash": "4b3a1abe5bac"
+        },
+        {
+          "id": "07-mondbasis-urlaub",
+          "title": "Mondbasis „All-Inclusive Krater 4“",
+          "contentHash": "4023a864375b"
+        },
+        {
+          "id": "08-cyberpunk-amt",
+          "title": "Cyberpunk-Bürokratieamt 2099 (Wartemarke ∞)",
+          "contentHash": "7819be12d252"
+        }
+      ]
+    },
+    {
+      "id": "herr-niemand-gaming-1",
+      "season": 2,
+      "seasonTitle": "Staffel II · Die Glitch-Akten",
+      "order": 1,
+      "isTutorial": false,
+      "hasBoss": false,
+      "title": "Herr Niemand – Spieler Eins (Ohne Handbuch)",
+      "subtitle": "8 verbuggte Gaming-Welten zwischen Regenbogen-Stau & Götter-Prügelei",
+      "badgeText": "PATCH 01 · RETRO & FANTASY",
+      "cover": "./books/herr-niemand-gaming-1/assets/cover.webp",
+      "coverLayout": "full",
+      "primaryColor": "#B91C1C",
+      "accentColor": "#D97706",
+      "paperColor": "#F7F4EC",
+      "spineTitle": "Spieler Eins",
+      "spineTag": "PATCH 01",
+      "author": "Wimmelbuch Studio · Patch 01",
+      "devOnly": true,
+      "sceneCount": 8,
+      "totalTargets": 121,
+      "scenes": [
+        {
+          "id": "01-pilzkoenigreich-kart-stau",
+          "title": "Pilzkönigreich-Kart-Stau",
+          "contentHash": "2206dea29d64"
+        },
+        {
+          "id": "02-atom-oedland-bunker-buerokratie",
+          "title": "Atom-Ödland & Bunker-Bürokratie",
+          "contentHash": "a09b3f28704c"
+        },
+        {
+          "id": "03-pool-ohne-leiter-kuechenbrand",
+          "title": "Pool ohne Leiter & Küchenbrand",
+          "contentHash": "27e4d1ccdf86"
+        },
+        {
+          "id": "04-taschenmonster-arena-zucht-skandal",
+          "title": "Taschenmonster-Arena & Zucht-Skandal",
+          "contentHash": "683babb87f72"
+        },
+        {
+          "id": "05-drachenschrei-taverne-glitch-berg",
+          "title": "Drachenschrei-Taverne & Glitch-Berg",
+          "contentHash": "0e98c48f2f1c"
+        },
+        {
+          "id": "06-wildwest-saloon-zugueberfall",
+          "title": "Wildwest-Saloon & Zugüberfall",
+          "contentHash": "4836953680b0"
+        },
+        {
+          "id": "07-luxus-modenschau-unfaelle",
+          "title": "Luxus-Modenschau der „Unfälle“",
+          "contentHash": "c66bf6abeb26"
+        },
+        {
+          "id": "08-goetter-pruegelei-weltenbaum",
+          "title": "Götter-Prügelei am Weltenbaum",
+          "contentHash": "028a3690fd92"
+        }
+      ],
+      "lootTrophies": [
+        {
+          "sceneId": "01-pilzkoenigreich-kart-stau",
+          "worldTitle": "Pilzkönigreich-Kart-Stau",
+          "id": "sternen-tuev",
+          "name": "Abgelaufener Sternen-TÜV-Aufkleber",
+          "rarity": "Legendär (wertlos)",
+          "emoji": "⭐",
+          "flavor": "Seit 1996 abgelaufen – berechtigt trotzdem zum Falschparken auf Regenbogen-Strecken."
+        },
+        {
+          "sceneId": "02-atom-oedland-bunker-buerokratie",
+          "worldTitle": "Atom-Ödland & Bunker-Bürokratie",
+          "id": "kronkorken-quittung",
+          "name": "Gestempelte Kronkorken-Quittung (Passierschein A38-R)",
+          "rarity": "Legendär (steuerpflichtig)",
+          "emoji": "🧾",
+          "flavor": "In dreifacher Ausführung an Schalter 404 abgestempelt — berechtigt offiziell zum Anstehen in der nächsten Schlange."
+        },
+        {
+          "sceneId": "03-pool-ohne-leiter-kuechenbrand",
+          "worldTitle": "Pool ohne Leiter & Küchenbrand",
+          "id": "dlc-staubsauger-pack",
+          "name": "Mini-DLC: Virtueller Staubsauger (nur Deko)",
+          "rarity": "Legendär (99,99 € DLC)",
+          "emoji": "🧹",
+          "flavor": "Saugt keinen einzigen Krümel, schaltet aber immerhin eine zweite Teppichfarbe frei."
+        },
+        {
+          "sceneId": "04-taschenmonster-arena-zucht-skandal",
+          "worldTitle": "Taschenmonster-Arena & Zucht-Skandal",
+          "id": "gacha-fangball-defekt",
+          "name": "Legendärer 0,001-%-Gacha-Fangball (defekt)",
+          "rarity": "Legendär (99,99 € Gacha)",
+          "emoji": "🔴",
+          "flavor": "Öffnet sich beim Werfen rückwärts und fängt zuverlässig nur deinen eigenen Schuh."
+        },
+        {
+          "sceneId": "05-drachenschrei-taverne-glitch-berg",
+          "worldTitle": "Drachenschrei-Taverne & Glitch-Berg",
+          "id": "pfeil-fuers-knie",
+          "name": "Pfeil fürs Knie (+0 Rüstung)",
+          "rarity": "Legendär (Karriere-Ende)",
+          "emoji": "🏹",
+          "flavor": "Beendet sofort jede Abenteuer-Karriere und qualifiziert nahtlos für den Stadtwachen-Dienst."
+        },
+        {
+          "sceneId": "06-wildwest-saloon-zugueberfall",
+          "worldTitle": "Wildwest-Saloon & Zugüberfall",
+          "id": "ehren-bohnen",
+          "name": "Dose Ehren-Bohnen (+500 % Ehre)",
+          "rarity": "Legendär (blähend)",
+          "emoji": "🥫",
+          "flavor": "Einmal laut ‚Howdy!‘ rufen gleicht damit sofort drei Zugüberfälle aus."
+        },
+        {
+          "sceneId": "07-luxus-modenschau-unfaelle",
+          "worldTitle": "Luxus-Modenschau der „Unfälle“",
+          "id": "glatzen-peruecke",
+          "name": "Geklaute Security-Perücke (für Glatzköpfe)",
+          "rarity": "Legendär (unauffällig)",
+          "emoji": "🥸",
+          "flavor": "Verdeckt den Barcode zu 12 % — jeder Türsteher grüßt sofort respektvoll."
+        },
+        {
+          "sceneId": "08-goetter-pruegelei-weltenbaum",
+          "worldTitle": "Götter-Prügelei am Weltenbaum",
+          "id": "quassel-kopf",
+          "name": "Sprechender Gürtel-Kopf (Batterie leer, redet trotzdem)",
+          "rarity": "Legendär (unaufhaltsam)",
+          "emoji": "🗣️",
+          "flavor": "Erzählt dir auch im Schlaf noch 47 Minuten lang ungefragt nordische Sagen."
+        }
+      ]
+    },
+    {
+      "id": "herr-niemand-3d-prototyp",
+      "season": 99,
+      "seasonTitle": "Werkstatt · 3D-Archiv (DEV)",
+      "order": 1,
+      "isTutorial": false,
+      "hasBoss": false,
+      "title": "Herr Niemand – Die 3D-Werkstatt",
+      "subtitle": "Eingefrorenes interaktives 3D-Diorama-Experiment",
+      "badgeText": "DEV · 3D-ARCHIV",
+      "cover": "./books/herr-niemand-3d-prototyp/assets/cover.webp",
+      "coverLayout": "full",
+      "primaryColor": "#0F766E",
+      "accentColor": "#38BDF8",
+      "paperColor": "#0F172A",
+      "spineTitle": "Die 3D-Werkstatt",
+      "spineTag": "LABOR",
+      "author": "Wimmelbuch Studio · Labor",
+      "devOnly": true,
+      "sceneCount": 1,
+      "totalTargets": 14,
+      "scenes": [
+        {
+          "id": "01-pilzkoenigreich-kart-stau",
+          "title": "Pilzkönigreich-Kart-Stau",
+          "contentHash": "0c3ee373c419"
+        }
+      ],
+      "lootTrophies": [
+        {
+          "sceneId": "01-pilzkoenigreich-kart-stau",
+          "worldTitle": "Pilzkönigreich-Kart-Stau",
+          "id": "sternen-tuev",
+          "name": "Abgelaufener Sternen-TÜV-Aufkleber",
+          "rarity": "Legendär (wertlos)",
+          "emoji": "⭐",
+          "flavor": "Seit 1996 abgelaufen – berechtigt trotzdem zum Falschparken auf Regenbogen-Strecken."
+        }
+      ]
+    }
+  ],
+  "mediaVersions": {
+    "./assets/room-hub/apartment-hub.glb": "8c1c6fec5cc9",
+    "./assets/room-hub/hub-env-room-hdr.webp": "70e0773db55a",
+    "./assets/room-hub/hub-env-sunset.webp": "ddba94f868e9",
+    "./assets/room-hub/hub-lm-arch-main.webp": "ea30462f93b0",
+    "./assets/room-hub/hub-lm-arch-trim.webp": "0ae2d145c9a6",
+    "./assets/room-hub/hub-lm-furn-hero.webp": "f8464ed78540",
+    "./assets/room-hub/hub-lm-furn-props.webp": "5a2ea5b4123d",
+    "./assets/room-hub/trophies-s1.glb": "12220fc13d08",
+    "./assets/room-hub/trophies-s2.glb": "9f2985620ef2",
+    "./assets/trophies/s1/akte-00.webp": "e892db1da7a1",
+    "./assets/trophies/s1/akte-01.webp": "f7ccbda21cb5",
+    "./assets/trophies/s1/akte-02.webp": "d193f49f2d8c",
+    "./assets/trophies/s1/mecha-taube.webp": "b2ee6a953120",
+    "./assets/trophies/s2/dlc-staubsauger-pack.webp": "653609d6be48",
+    "./assets/trophies/s2/ehren-bohnen.webp": "28e182c1a953",
+    "./assets/trophies/s2/gacha-fangball-defekt.webp": "858bf1a25505",
+    "./assets/trophies/s2/glatzen-peruecke.webp": "9becde525577",
+    "./assets/trophies/s2/kronkorken-quittung.webp": "a728ee40e22a",
+    "./assets/trophies/s2/pfeil-fuers-knie.webp": "75d30b47d873",
+    "./assets/trophies/s2/quassel-kopf.webp": "e36822f446a7",
+    "./assets/trophies/s2/sternen-tuev.webp": "d2a6df42d6fe",
+    "./books/herr-niemand-tutorial/assets/scenes/01-tag-1-treppenhaus/intro-01.mp3": "7ff45629020a",
+    "./books/herr-niemand-tutorial/assets/scenes/01-tag-1-treppenhaus/intro-02.mp3": "d8c705ec14be",
+    "./books/herr-niemand/assets/scenes/01-flohmarkt/intro-01.mp3": "61b225030c2e",
+    "./books/herr-niemand/assets/scenes/01-flohmarkt/intro-02.mp3": "1e23d6c42364",
+    "./books/herr-niemand/assets/scenes/02-bahnhof-delay/intro-01.mp3": "8f8e7e98b7a1",
+    "./books/herr-niemand/assets/scenes/02-bahnhof-delay/intro-02.mp3": "a2f577422e17",
+    "./books/herr-niemand/assets/scenes/03-all-inclusive-strand/intro-01.mp3": "935f5e7cc4b4",
+    "./books/herr-niemand/assets/scenes/03-all-inclusive-strand/intro-02.mp3": "bf150c6c6234",
+    "./books/herr-niemand/assets/scenes/04-openair-festival/intro-01.mp3": "19f783a16b97",
+    "./books/herr-niemand/assets/scenes/04-openair-festival/intro-02.mp3": "d9dba4aeed1c",
+    "./books/herr-niemand/assets/scenes/05-mittelalter-messe/intro-01.mp3": "e3cc23004f3d",
+    "./books/herr-niemand/assets/scenes/05-mittelalter-messe/intro-02.mp3": "b13a1c56cc45",
+    "./books/herr-niemand/assets/scenes/06-piraten-steueroase/intro-01.mp3": "932e7d0e6eab",
+    "./books/herr-niemand/assets/scenes/06-piraten-steueroase/intro-02.mp3": "c1499a949a1a",
+    "./books/herr-niemand/assets/scenes/07-drachen-schwarzmarkt/intro-01.mp3": "48df42319979",
+    "./books/herr-niemand/assets/scenes/07-drachen-schwarzmarkt/intro-02.mp3": "a0618d9936ad",
+    "./books/herr-niemand-weltreise/assets/scenes/01-rom-streitwagen-stau/intro-01.mp3": "2958888b3500",
+    "./books/herr-niemand-weltreise/assets/scenes/01-rom-streitwagen-stau/intro-02.mp3": "87eb9f73a1ec",
+    "./books/herr-niemand-weltreise/assets/scenes/02-wikinger-moebelhaus/intro-01.mp3": "06f5ebe2b450",
+    "./books/herr-niemand-weltreise/assets/scenes/02-wikinger-moebelhaus/intro-02.mp3": "323c034df0cc",
+    "./books/herr-niemand-weltreise/assets/scenes/03-80er-freibad/intro-01.mp3": "5a931819ea16",
+    "./books/herr-niemand-weltreise/assets/scenes/03-80er-freibad/intro-02.mp3": "e87df26c8849",
+    "./books/herr-niemand-weltreise/assets/scenes/04-steampunk-bahnhof/intro-01.mp3": "6b635c536e06",
+    "./books/herr-niemand-weltreise/assets/scenes/04-steampunk-bahnhof/intro-02.mp3": "d7a75368302a",
+    "./books/herr-niemand-weltreise/assets/scenes/05-zauberschule-pruefung/intro-01.mp3": "6e175f4c9268",
+    "./books/herr-niemand-weltreise/assets/scenes/05-zauberschule-pruefung/intro-02.mp3": "84949ea020a7",
+    "./books/herr-niemand-weltreise/assets/scenes/06-dino-freizeitpark/intro-01.mp3": "230b368aee0a",
+    "./books/herr-niemand-weltreise/assets/scenes/06-dino-freizeitpark/intro-02.mp3": "bd12b941c78d",
+    "./books/herr-niemand-weltreise/assets/scenes/07-mondbasis-urlaub/intro-01.mp3": "633941a79e3b",
+    "./books/herr-niemand-weltreise/assets/scenes/07-mondbasis-urlaub/intro-02.mp3": "4a6db6ddc54d",
+    "./books/herr-niemand-weltreise/assets/scenes/08-cyberpunk-amt/intro-01.mp3": "7053219ee1fe",
+    "./books/herr-niemand-weltreise/assets/scenes/08-cyberpunk-amt/intro-02.mp3": "f7c58901ba2e",
+    "./books/herr-niemand-weltreise/assets/scenes/09-mecha-taube-bosskampf/intro-01.mp3": "2f1c29a8a955",
+    "./books/herr-niemand-weltreise/assets/scenes/09-mecha-taube-bosskampf/intro-02.mp3": "431bd641b5ac",
+    "./books/herr-niemand-gaming-1/assets/scenes/01-pilzkoenigreich-kart-stau/intro-01.mp3": "f1c316c658ea",
+    "./books/herr-niemand-gaming-1/assets/scenes/01-pilzkoenigreich-kart-stau/intro-02.mp3": "f29c384514e9",
+    "./books/herr-niemand-gaming-1/assets/scenes/01-pilzkoenigreich-kart-stau/intro-03.mp3": "79f362eee26f",
+    "./books/herr-niemand-gaming-1/assets/scenes/02-atom-oedland-bunker-buerokratie/intro-01.mp3": "212ee9bd8f3a",
+    "./books/herr-niemand-gaming-1/assets/scenes/02-atom-oedland-bunker-buerokratie/intro-02.mp3": "8ecc55bc3248",
+    "./books/herr-niemand-gaming-1/assets/scenes/02-atom-oedland-bunker-buerokratie/intro-03.mp3": "1200de066fa0",
+    "./books/herr-niemand-gaming-1/assets/scenes/03-pool-ohne-leiter-kuechenbrand/intro-01.mp3": "1a367f4a3de9",
+    "./books/herr-niemand-gaming-1/assets/scenes/03-pool-ohne-leiter-kuechenbrand/intro-02.mp3": "0b6b210bbfc5",
+    "./books/herr-niemand-gaming-1/assets/scenes/03-pool-ohne-leiter-kuechenbrand/intro-03.mp3": "375953aa87ac",
+    "./books/herr-niemand-gaming-1/assets/scenes/04-taschenmonster-arena-zucht-skandal/intro-01.mp3": "06ef563e1c7c",
+    "./books/herr-niemand-gaming-1/assets/scenes/04-taschenmonster-arena-zucht-skandal/intro-02.mp3": "c2a6476178ba",
+    "./books/herr-niemand-gaming-1/assets/scenes/04-taschenmonster-arena-zucht-skandal/intro-03.mp3": "076bc94d78e3",
+    "./books/herr-niemand-gaming-1/assets/scenes/05-drachenschrei-taverne-glitch-berg/intro-01.mp3": "f056505c1f10",
+    "./books/herr-niemand-gaming-1/assets/scenes/05-drachenschrei-taverne-glitch-berg/intro-02.mp3": "150cdee36d3a",
+    "./books/herr-niemand-gaming-1/assets/scenes/05-drachenschrei-taverne-glitch-berg/intro-03.mp3": "10932bfe1689",
+    "./books/herr-niemand-gaming-1/assets/scenes/06-wildwest-saloon-zugueberfall/intro-01.mp3": "819e7f983f4b",
+    "./books/herr-niemand-gaming-1/assets/scenes/06-wildwest-saloon-zugueberfall/intro-02.mp3": "298efe0ec509",
+    "./books/herr-niemand-gaming-1/assets/scenes/06-wildwest-saloon-zugueberfall/intro-03.mp3": "c6c1848388e7",
+    "./books/herr-niemand-gaming-1/assets/scenes/07-luxus-modenschau-unfaelle/intro-01.mp3": "fcafafd29182",
+    "./books/herr-niemand-gaming-1/assets/scenes/07-luxus-modenschau-unfaelle/intro-02.mp3": "ae3a3b418bdf",
+    "./books/herr-niemand-gaming-1/assets/scenes/07-luxus-modenschau-unfaelle/intro-03.mp3": "1021bcd7d4c3",
+    "./books/herr-niemand-gaming-1/assets/scenes/08-goetter-pruegelei-weltenbaum/intro-01.mp3": "ec89d07884d7",
+    "./books/herr-niemand-gaming-1/assets/scenes/08-goetter-pruegelei-weltenbaum/intro-02.mp3": "6a0f699dabb0",
+    "./books/herr-niemand-gaming-1/assets/scenes/08-goetter-pruegelei-weltenbaum/intro-03.mp3": "b5942138b387"
+  },
+  "totalScenes": 25,
+  "version": "dev-20270102-144706-s25",
+  "builtAt": "2027-01-02T14:47:06.022Z"
+}

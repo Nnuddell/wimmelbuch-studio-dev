@@ -1,0 +1,221 @@
+{
+  "id": "herr-niemand-tutorial",
+  "meta": {
+    "season": 1,
+    "seasonTitle": "Staffel I · Die Bademantel-Akten",
+    "order": 1,
+    "isTutorial": true,
+    "title": "Herr Niemand – Flucht durchs Treppenhaus",
+    "subtitle": "Prolog im Altbau · 6 Suchziele zum Warmwerden",
+    "author": "Wimmelbuch Studio · Akte 00",
+    "dedication": "Für alle, die schon im Treppenhaus beschließen, heute gar nichts ernst zu nehmen.",
+    "language": "de"
+  },
+  "theme": {
+    "primaryColor": "#9F1239",
+    "accentColor": "#D97706",
+    "paperColor": "#FAF8F3"
+  },
+  "cover": {
+    "image": "assets/cover.webp",
+    "layout": "spread-wrap",
+    "badgeText": "AKTE 00 · PROLOG",
+    "spineTitle": "Flucht durchs Treppenhaus",
+    "spineTag": "AKTE 00"
+  },
+  "intro": {
+    "heading": "Tag 1: Im Treppenhaus",
+    "rulesTitle": "So geht’s los:",
+    "rules": "Zoome nah heran, verschiebe das Bild und tippe alle <b>6 Suchziele</b> im Altbau an. Mit <b>6/6</b> schaltest du sofort <b>Akte 01</b> frei!"
+  },
+  "backCover": {
+    "heading": "Ein Bademantel beginnt seine Reise.",
+    "blurb": "Der kurze Einstieg in die <strong>Herr-Niemand-Trilogie</strong>: sechs klare Suchziele zwischen Kehrwoche, Karton-Turm und brennendem Toaster – perfekt zum Kennenlernen von Zoom, Tipps und Fund-Markierungen.",
+    "worlds": [
+      {
+        "icon": "🏠",
+        "title": "Altbau-Prolog",
+        "subtitle": "Treppenhaus & Haustür · 6 Ziele"
+      }
+    ],
+    "footerRight": "Akte 00 · Prolog & Tutorial · 6 Suchziele · inkl. Lösung"
+  },
+  "pdf": {
+    "solutionZoomFactor": 5.5,
+    "includeSolutions": true
+  },
+  "characters": [
+    {
+      "id": "niemand",
+      "role": "protagonist",
+      "name": "Herr Niemand",
+      "shortLabel": "Zielperson",
+      "description": "Burgunderroter Frottee-Bademantel, schwarzer Rollkragen, Retro-Sonnenbrille, weiße Socken in Badelatschen, Kaffee & silberner Alukoffer.",
+      "avatar": "assets/characters/niemand-avatar.webp",
+      "markerColor": "#9F1239"
+    },
+    {
+      "id": "taube",
+      "role": "companion",
+      "name": "Taube 47",
+      "shortLabel": "Komplizin",
+      "description": "Leicht pummelige, völlig unbeeindruckte graue Stadttaube mit winziger schwarzer Retro-Sonnenbrille.",
+      "avatar": "assets/characters/taube-avatar.webp",
+      "markerColor": "#475569"
+    },
+    {
+      "id": "thermos",
+      "role": "recurring_item",
+      "name": "Geheime Thermoskanne",
+      "shortLabel": "Beweisstück",
+      "description": "Knallgelbe Retro-Metallkanne mit Stahldeckel, dunklem Griff und schwarzem Warndreieck – niemals öffnen!",
+      "avatar": "assets/characters/thermos-avatar.webp",
+      "markerColor": "#EAB308"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "01-tag-1-treppenhaus",
+      "isTutorial": true,
+      "chapter": 1,
+      "title": "Tag 1: Im Treppenhaus & vor der Haustür",
+      "world": "Altbau-Prolog",
+      "style": "Tutorial · Satirisch",
+      "difficulty": 1,
+      "difficultyLabel": "★☆☆☆☆ Einstieg",
+      "story": "Montagmorgen im Altbau: Krawatte weg, Bademantel an. Doch bevor Herr Niemand überhaupt die Haustür erreicht, herrscht im ganzen Haus bereits der alltägliche Nachbarschafts-Wahnsinn.",
+      "image": "assets/scenes/01-tag-1-treppenhaus/scene.png",
+      "thumb": "assets/scenes/01-tag-1-treppenhaus/thumb.webp",
+      "tiles": {
+        "width": 2752,
+        "height": 1536,
+        "cols": 4,
+        "rows": 2,
+        "tileWidth": 688,
+        "tileHeight": 768,
+        "items": [
+          "assets/scenes/01-tag-1-treppenhaus/tiles/t-0-0.webp",
+          "assets/scenes/01-tag-1-treppenhaus/tiles/t-0-1.webp",
+          "assets/scenes/01-tag-1-treppenhaus/tiles/t-0-2.webp",
+          "assets/scenes/01-tag-1-treppenhaus/tiles/t-0-3.webp",
+          "assets/scenes/01-tag-1-treppenhaus/tiles/t-1-0.webp",
+          "assets/scenes/01-tag-1-treppenhaus/tiles/t-1-1.webp",
+          "assets/scenes/01-tag-1-treppenhaus/tiles/t-1-2.webp",
+          "assets/scenes/01-tag-1-treppenhaus/tiles/t-1-3.webp"
+        ]
+      },
+      "targets": [
+        {
+          "id": "niemand",
+          "characterId": "niemand",
+          "label": "Herr Niemand",
+          "markerColor": "#9F1239",
+          "x": 0.393,
+          "y": 0.772,
+          "radius": 0.082,
+          "rx": 0.046,
+          "ry": 0.145,
+          "hint": "Er spaziert völlig entspannt im burgunderroten Bademantel durch den Hausflur Richtung Briefkästen."
+        },
+        {
+          "id": "taube",
+          "characterId": "taube",
+          "label": "Taube 47",
+          "markerColor": "#475569",
+          "x": 0.768,
+          "y": 0.498,
+          "radius": 0.042,
+          "rx": 0.038,
+          "ry": 0.042,
+          "hint": "Sie hat die beste Aussicht auf dem Gehweg – hoch oben auf einer grünen Straßenlaterne!"
+        },
+        {
+          "id": "thermos",
+          "characterId": "thermos",
+          "label": "Gelbe Thermoskanne",
+          "markerColor": "#EAB308",
+          "x": 0.13,
+          "y": 0.855,
+          "radius": 0.038,
+          "rx": 0.02,
+          "ry": 0.048,
+          "hint": "Ganz links unten im Treppenhaus steht sie unauffällig neben der weißen Heizung und der gestreiften Fußmatte."
+        },
+        {
+          "id": "kehrwoche",
+          "label": "Wütende Kehrwoche-Nachbarin",
+          "markerColor": "#DC2626",
+          "x": 0.292,
+          "y": 0.482,
+          "radius": 0.078,
+          "rx": 0.072,
+          "ry": 0.118,
+          "hint": "Im ersten Stock tobt jemand mit Lockenwicklern und Besen über schmutzige Fußabdrücke."
+        },
+        {
+          "id": "paketbote",
+          "label": "Paketbote mit Karton-Turm",
+          "markerColor": "#2563EB",
+          "x": 0.844,
+          "y": 0.68,
+          "radius": 0.088,
+          "rx": 0.052,
+          "ry": 0.188,
+          "hint": "Rechts auf dem sonnigen Gehweg balanciert er einen riesigen Turm brauner Kartons.",
+          "rot": 12
+        },
+        {
+          "id": "toaster-nachbar",
+          "label": "Nachbar am brennenden Toaster",
+          "markerColor": "#EA580C",
+          "x": 0.25,
+          "y": 0.188,
+          "radius": 0.092,
+          "rx": 0.095,
+          "ry": 0.118,
+          "hint": "Ganz oben links in der Küche schlagen Flammen und Rauch aus einem Haushaltsgerät – der Koch trägt nur Boxershorts!"
+        }
+      ],
+      "storyIntro": {
+        "lines": [
+          {
+            "speakerId": "kehrwoche",
+            "speakerName": "Kehrwoche-Nachbarin",
+            "role": "Erster Stock",
+            "avatar": "assets/scenes/01-tag-1-treppenhaus/speaker-kehrwoche.webp",
+            "audio": "assets/scenes/01-tag-1-treppenhaus/intro-01.mp3",
+            "voice": "de-de-advisor-1",
+            "fx": "none",
+            "text": "Halt! Schon wieder Matsch im Treppenhaus – und unten fackelt der Toaster ab!",
+            "style": "scolding, exasperated strict German neighbor complaining loudly in a stairwell, fast and indignant",
+            "ttsText": "Halt! <short pause> Schon wieder Matsch im Treppenhaus – und unten fackelt der Toaster ab!",
+            "audioHash": "7ff45629020a"
+          },
+          {
+            "speakerId": "niemand",
+            "speakerName": "Herr Niemand",
+            "role": "Zielperson",
+            "voice": "de-de-storyteller-8",
+            "fx": "none",
+            "avatar": "assets/characters/niemand-avatar.webp",
+            "audio": "assets/scenes/01-tag-1-treppenhaus/intro-02.mp3",
+            "text": "Keine Sorge, ich bin nur kurz im Bademantel unterwegs.",
+            "style": "dry, unbothered, calm deadpan German baritone, casually reassuring",
+            "ttsText": "Keine Sorge, <short pause> ich bin nur kurz im Bademantel unterwegs.",
+            "audioHash": "d8c705ec14be"
+          },
+          {
+            "speakerId": "taube",
+            "speakerName": "Taube 47",
+            "role": "Komplizin",
+            "avatar": "assets/characters/taube-avatar.webp",
+            "sfx": "pigeon-coo",
+            "fx": "none",
+            "text": "Gurr. (Übersetzung: Nix wie raus hier.)"
+          }
+        ]
+      },
+      "contentHash": "e3113f69d5b9"
+    }
+  ]
+}
